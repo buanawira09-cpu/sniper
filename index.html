@@ -830,6 +830,17 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
 .mars-btn[aria-pressed=true]{background:var(--red);color:#fff}
 .mars-i{font-size:11px;width:18px;text-align:center}
 @media(max-width:900px){.mars-btn{margin-right:0}}
+/* ══ APLIKASI TERTANAM (RAPOR, SPECT) ══ */
+.app-wrap{padding:0 48px 40px}
+.app-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.app-bar p{font-size:14px;color:var(--gray);line-height:1.6;max-width:600px}
+.app-full{font-family:var(--fc);font-size:14px;font-weight:700;letter-spacing:.5px;text-decoration:none;color:var(--red-dk);border:1.5px solid var(--red);border-radius:22px;padding:9px 18px;white-space:nowrap}
+.app-full:hover{background:var(--red-lt)}
+.app-box{position:relative;border:1px solid var(--border);border-top:3px solid var(--red);background:var(--white);height:calc(100vh - 150px);min-height:560px;max-height:1000px}
+.app-box iframe{position:relative;display:block;width:100%;height:100%;border:0}
+.app-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:15px;color:var(--gray)}
+.app-note{font-size:13px;color:var(--gray);line-height:1.7;margin-top:12px}
+@media(max-width:900px){.app-wrap{padding:0 12px 32px}.app-bar{padding:0 8px}.app-box{height:calc(100vh - 170px)}.app-note{padding:0 8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -860,6 +871,9 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
     <a class="nav-item" href="#partner"><div class="nav-dot"></div>Kemitraan</a>
     <div class="nav-lbl">Bergabung</div>
     <a class="nav-item" href="#join"><div class="nav-dot"></div>Bergabung</a>
+    <div class="nav-lbl">Sistem SNIPER</div>
+    <a class="nav-item" href="#rapor"><div class="nav-dot"></div>Rapor Atlet</a>
+    <a class="nav-item" href="#spect"><div class="nav-dot"></div>SPECT Bagan Live</a>
     <a class="nav-item" href="#kompetisi"><div class="nav-dot"></div>Portal Kompetisi</a>
   </div>
   <div class="sb-foot">
@@ -1162,6 +1176,7 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
     <div class="stripe"></div>
     <div style="padding:0 48px 52px">
       <ul class="ach-list" id="ach-list-visible">
+        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">📜</div><div><div class="ach-ttl">Hak Cipta SPECT, Sistem Manajemen Event Petanque</div><div class="ach-det">Tercatat di DJKI: EC002026287981, 20 Desember 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥉</div><div><div class="ach-ttl">Perunggu Double Open Umum · Gianyar Petanque Series II</div><div class="ach-det">Tampaksiring, 13–15 November 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">📜</div><div><div class="ach-ttl">Hak Cipta Sistem Uji Kompetensi dan Rapor Atlet</div><div class="ach-det">Tercatat di DJKI: EC002026225513, 10 November 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥈</div><div><div class="ach-ttl">Perak Single Open · Jimbarwana Petanque Competition ke-9</div><div class="ach-det">Negara, Jembrana, 1–2 Agustus 2026.</div></div></li>
@@ -1494,6 +1509,41 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
     </div>
   </div>
 
+  <!-- ══════ RAPOR ATLET ══════ -->
+  <div class="page" id="page-rapor">
+    <div class="sec" style="padding-bottom:24px"><div class="s-eye">Sistem SNIPER</div><div class="s-title">RAPOR <span class="r">ATLET</span></div><p class="s-desc" style="margin-bottom:0">Hasil Ujian Keterampilan Teknik untuk setiap atlet SNIPER: nilai per tes, kekuatan, dan catatan pelatih.</p></div>
+    <div class="app-wrap">
+      <div class="app-bar"><p>Masukkan <b>No urut</b> dan <b>PIN</b> dari pelatih.</p><a class="app-full" data-app-link="rapor" target="_blank" rel="noopener">Buka layar penuh ↗</a></div>
+      <div class="app-box" data-app="rapor" data-title="Rapor Online SNIPER"></div>
+      <p class="app-note">Rapor hanya bisa dibuka dengan PIN atlet yang bersangkutan. Jangan bagikan PIN kepada orang lain. Setelah 5 kali salah, rapor terkunci 15 menit.<br>Lupa No urut atau PIN? <a class="lnk" href="https://wa.me/6285942944108?text=Halo%20SNIPER%2C%20saya%20perlu%20bantuan%20No%20urut%20atau%20PIN%20Rapor%20Atlet" target="_blank" rel="noopener">Hubungi SNIPER lewat WhatsApp</a>.</p>
+    </div>
+    <div class="stripe"></div>
+    <div class="g3">
+      <div class="cell cell-purple"><div class="cell-acc"></div><div class="cell-num p" style="font-size:38px">01</div><div class="cell-lbl">Ikut ujian</div><div class="cell-body">Ujian mencakup empat tes: shooting paving, pointing paving, pointing tanah, dan shooting krikil.</div></div>
+      <div class="cell"><div class="cell-acc"></div><div class="cell-num" style="font-size:38px">02</div><div class="cell-lbl">Terima PIN</div><div class="cell-body">Pelatih memberi No urut dan PIN 4 digit kepada setiap atlet.</div></div>
+      <div class="cell cell-red"><div class="cell-acc"></div><div class="cell-num" style="font-size:38px">03</div><div class="cell-lbl">Buka dan cetak</div><div class="cell-body">Lihat nilai, predikat, dan rekomendasi latihan, lalu cetak bila perlu.</div></div>
+    </div>
+    <div class="sec" style="padding-top:20px;padding-bottom:28px"><p class="app-note" style="margin:0">© Gede Wirabuana Putra dan SNIPER Petanque Club. Sistem Uji Kompetensi dan Rapor Atlet tercatat di DJKI: EC002026225513.</p></div>
+  </div>
+  <!-- END RAPOR -->
+
+  <!-- ══════ SPECT ══════ -->
+  <div class="page" id="page-spect">
+    <div class="sec" style="padding-bottom:24px"><div class="s-eye">Sistem SNIPER</div><div class="s-title">SPECT <span class="r">BAGAN LIVE</span></div><p class="s-desc" style="margin-bottom:0">SNIPER Petanque Event Control Table. Pantau lane, bagan, jadwal, dan juara kejuaraan yang dikelola dengan SPECT.</p></div>
+    <div class="app-wrap">
+      <div class="app-bar"><p>Yang tampil adalah kejuaraan terakhir di sistem. Saat pertandingan berjalan, datanya diperbarui otomatis.</p><a class="app-full" data-app-link="spect" target="_blank" rel="noopener">Buka layar penuh ↗</a></div>
+      <div class="app-box" data-app="spect" data-title="SPECT Bagan Live Petanque"></div>
+    </div>
+    <div class="stripe"></div>
+    <div class="g3">
+      <div class="cell cell-purple"><div class="cell-acc"></div><div class="cell-lbl">Undian transparan</div><div class="cell-body">Tiga angka saksi menjadi kunci undian, dan siapa pun bisa memverifikasi hasilnya.</div></div>
+      <div class="cell"><div class="cell-acc"></div><div class="cell-lbl">Bagan dan lane live</div><div class="cell-body">Pool double knockout sampai final, dengan panggilan lane yang bisa dipantau dari HP.</div></div>
+      <div class="cell cell-red"><div class="cell-acc"></div><div class="cell-lbl">Hasil tercatat</div><div class="cell-body">Setiap skor dikonfirmasi Control Table, lengkap dengan berita acara hasil.</div></div>
+    </div>
+    <div class="sec" style="padding-top:20px;padding-bottom:28px"><p class="app-note" style="margin:0">© Gede Wirabuana Putra dan SNIPER Petanque Club. SPECT tercatat di DJKI: EC002026287981.<br>Ingin memakai SPECT untuk kejuaraan Anda? <a class="lnk" href="https://wa.me/6285942944108?text=Halo%20SNIPER%2C%20saya%20ingin%20bertanya%20tentang%20SPECT" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>.</p></div>
+  </div>
+  <!-- END SPECT -->
+
   <!-- ══════ PORTAL KOMPETISI ══════ -->
   <div class="page" id="page-kompetisi">
     <div class="sec"><div class="s-eye">Kompetisi</div><div class="s-title">PORTAL <span class="p">KOMPETISI</span></div><p class="s-desc">Rekap medali SNIPER di setiap kejuaraan dan akses ke portal manajemen pertandingan.</p></div>
@@ -1605,6 +1655,8 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
       <a href="#fasilitas">Fasilitas</a>
       <a href="#shop">Shop</a>
       <a href="#join">Bergabung & Kontak</a>
+      <a href="#rapor">Rapor Atlet</a>
+      <a href="#spect">SPECT</a>
       <a href="#kompetisi">Portal Kompetisi</a>
     </div>
     <div class="ft-copy">© 2026 SNIPER Petanque Club · Hak Cipta EC002025053327</div>
@@ -1622,7 +1674,25 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
 </div>
 
 <script>
-const PM={'home':{id:'page-home',label:'Beranda'},'about':{id:'page-about',label:'Tentang Kami'},'prestasi':{id:'page-prestasi',label:'Prestasi'},'fasilitas':{id:'page-fasilitas',label:'Fasilitas'},'shop':{id:'page-shop',label:'SNIPER Shop'},'partner':{id:'page-partner',label:'Kemitraan'},'join':{id:'page-join',label:'Bergabung & Kontak'},'kompetisi':{id:'page-kompetisi',label:'Portal Kompetisi'}};
+const PM={'home':{id:'page-home',label:'Beranda'},'about':{id:'page-about',label:'Tentang Kami'},'prestasi':{id:'page-prestasi',label:'Prestasi'},'fasilitas':{id:'page-fasilitas',label:'Fasilitas'},'shop':{id:'page-shop',label:'SNIPER Shop'},'partner':{id:'page-partner',label:'Kemitraan'},'join':{id:'page-join',label:'Bergabung & Kontak'},'rapor':{id:'page-rapor',label:'Rapor Atlet'},'spect':{id:'page-spect',label:'SPECT Bagan Live'},'kompetisi':{id:'page-kompetisi',label:'Portal Kompetisi'}};
+
+// ═══ APLIKASI APPS SCRIPT YANG DITANAM ═══
+// Ganti alamat di sini bila deployment baru. Pakai alamat publik saja, jangan pernah ?mode=ct (Control Table).
+const APPS={
+  rapor:'https://script.google.com/macros/s/AKfycbya-77a4Swxr32HuP9TdKTG4W0PhsnjY7nNiL5am-qEEWCr7gCemGJp-xzZk_gSt-FgSA/exec',
+  spect:'https://script.google.com/macros/s/AKfycbwUFuiHV_VjKlheyvGRMqAFl94Ng8WhhIZ4A0nI6x66l7Y81Vn3zGwK8GLhHNpGb_VuOg/exec'
+};
+document.querySelectorAll('[data-app-link]').forEach(a=>{a.href=APPS[a.dataset.appLink];});
+// Aplikasi baru dimuat saat halamannya dibuka, supaya halaman lain tetap ringan.
+function loadApp(k){
+  const box=document.querySelector('[data-app="'+k+'"]');
+  if(!box||box.firstChild)return;
+  const info=document.createElement('div');info.className='app-load';info.textContent='Memuat…';
+  const f=document.createElement('iframe');f.title=box.dataset.title;f.src=APPS[k];
+  const t=setTimeout(()=>{info.textContent='Belum tampil? Tekan "Buka layar penuh" di atas.';},12000);
+  f.addEventListener('load',()=>{clearTimeout(t);info.remove();});
+  box.append(info,f);
+}
 
 function showPage(k){
   Object.values(PM).forEach(p=>{const e=document.getElementById(p.id);if(e)e.classList.remove('active')});
@@ -1640,8 +1710,9 @@ function showPage(k){
   closeSidebar();
   if(k==='fasilitas')triggerFac();
   if(k==='home')triggerCtrs();
-  // FAB tidak perlu di halaman pendaftaran
-  document.getElementById('fab-join').classList.toggle('hidden',k==='join');
+  loadApp(k);
+  // FAB tidak perlu di halaman pendaftaran dan tidak boleh menutupi aplikasi
+  document.getElementById('fab-join').classList.toggle('hidden',['join','rapor','spect'].includes(k));
 }
 
 

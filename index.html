@@ -824,6 +824,12 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
   .lb-sum div{padding:10px 10px}.lb-sum b{font-size:28px}
   .lb-table th{letter-spacing:0;padding:8px 5px}.lb-table td{padding:10px 5px}
 }
+/* ══ PEMUTAR MARS ══ */
+.mars-btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:0 8px 0 auto;padding:0 16px;border:1.5px solid var(--red);border-radius:20px;background:var(--white);color:var(--red-dk);font-family:var(--fc);font-size:14px;font-weight:700;letter-spacing:.5px;cursor:pointer;white-space:nowrap}
+.mars-btn:hover{background:var(--red-lt)}
+.mars-btn[aria-pressed=true]{background:var(--red);color:#fff}
+.mars-i{font-size:11px;width:18px;text-align:center}
+@media(max-width:900px){.mars-btn{margin-right:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -871,6 +877,8 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
       <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
       <div class="bc"><em>SNIPER</em> / <span id="bc-lbl">Beranda</span></div>
     </div>
+    <button class="mars-btn" id="mars-btn" onclick="toggleMars()" aria-pressed="false"><span class="mars-i" aria-hidden="true">▶</span><span id="mars-lbl">Putar Mars</span></button>
+    <audio id="mars" src="assets/audio/mars-sniper.mp3" preload="none"></audio>
     <div class="top-soc">
       <a href="https://www.instagram.com/sniperpetanqueclub" target="_blank" rel="noopener">Instagram</a>
       <a href="https://linktr.ee/SNIPERPETANQUECLUB" target="_blank" rel="noopener">Linktree</a>
@@ -1681,6 +1689,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar();});
 function route(){showPage(PM[location.hash.slice(1)]?location.hash.slice(1):'home');}
 addEventListener('hashchange',route);
 route();
+
+// ═══ PEMUTAR MARS ═══
+// Browser memblokir suara otomatis, jadi lagu mulai saat tombol ditekan dan terus berjalan saat pindah halaman.
+const mars=document.getElementById('mars');
+function toggleMars(){
+  if(!mars.paused){mars.pause();return;}
+  mars.volume=.7;
+  mars.play().catch(()=>{document.getElementById('mars-lbl').textContent='Gagal memuat';});
+}
+function marsUI(){
+  const on=!mars.paused&&!mars.ended;
+  document.getElementById('mars-btn').setAttribute('aria-pressed',on);
+  document.querySelector('.mars-i').textContent=on?'❚❚':'▶';
+  document.getElementById('mars-lbl').textContent=on?'Jeda Mars':'Putar Mars';
+}
+['play','pause','ended'].forEach(e=>mars.addEventListener(e,marsUI));
+if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'Mars SNIPER',artist:'Sniper Petanque Club',artwork:[{src:'assets/img/logo.webp',sizes:'240x240',type:'image/webp'}]});
 
 // ═══ REKAP MEDALI ═══
 // Sumber data. Nanti bisa diganti URL Apps Script yang mengembalikan JSON berbentuk sama.

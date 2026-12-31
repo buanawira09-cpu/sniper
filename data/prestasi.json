@@ -2,13 +2,6 @@
   "diperbarui": "31 Desember 2026",
   "kejuaraan": [
     {
-      "nama": "Porjar Kota Denpasar 2026",
-      "keterangan": "Juara Umum SD, SMP, dan SMA",
-      "emas": 17,
-      "perak": 9,
-      "perunggu": 11
-    },
-    {
       "nama": "Advaita Cup IX 2026",
       "keterangan": "Juara Umum 1 dan 2 · pelajar se-Bali · Tabanan, Juni 2026",
       "emas": 6,
@@ -108,6 +101,13 @@
     }
   ],
   "binaan": [
+    {
+      "nama": "Porjar Kota Denpasar 2026",
+      "keterangan": "Juara Umum SD, SMP, dan SMA · atlet membela sekolah · Maret 2026",
+      "emas": 17,
+      "perak": 9,
+      "perunggu": 11
+    },
     {
       "nama": "Porjar Provinsi Bali 2026",
       "keterangan": "Kontingen Kota Denpasar (peringkat III) · SD, SMP, dan SMA · Juni 2026",

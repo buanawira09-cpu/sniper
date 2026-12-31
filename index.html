@@ -928,7 +928,7 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
         <div class="hero-stats">
           <div class="h-stat"><span class="h-val"><span class="ctr" data-t="13">0</span>+</span><div class="h-lbl">Tahun Berdiri</div></div>
           <div class="h-stat"><span class="h-val"><span class="ctr" data-t="160">0</span>+</span><div class="h-lbl">Anggota Terdaftar</div></div>
-          <div class="h-stat"><span class="h-val"><span class="ctr" id="ctr-medali" data-t="76">0</span></span><div class="h-lbl">Medali 2026</div></div>
+          <div class="h-stat"><span class="h-val"><span class="ctr" id="ctr-medali" data-t="99">0</span></span><div class="h-lbl">Medali Atlet 2026</div></div>
           <div class="h-stat"><span class="h-val"><span class="ctr" data-t="6">0</span></span><div class="h-lbl">Lanes</div></div>
           <div class="h-stat"><span class="h-val"><span class="ctr" data-t="5">0</span></span><div class="h-lbl">Pelatih Bersertifikat</div></div>
         </div>
@@ -1571,6 +1571,9 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
           <div class="lb-title">Peringkat Perolehan Medali <span class="lb-badge">2026</span></div>
         </div>
         <div class="lb-sum" id="lb-sum"></div>
+        <p class="lb-note" style="margin:-8px 0 24px">Medali yang diraih atlet SNIPER, baik atas nama klub maupun saat membela sekolah, daerah, dan institusi. Medali beregu dihitung satu bila ada atlet SNIPER di dalam tim.</p>
+        <div class="lb-head"><div class="lb-title">Atas Nama Klub</div></div>
+        <p class="lb-note" id="lb-klub-sum" style="margin:-6px 0 12px"></p>
         <div class="lb-box">
           <table class="lb-table">
             <thead><tr><th style="width:44px">No</th><th>Kejuaraan</th><th class="n">Emas</th><th class="n">Perak</th><th class="n">Perunggu</th><th class="n">Total</th></tr></thead>
@@ -1578,7 +1581,7 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
           </table>
         </div>
         <div class="lb-head" style="margin-top:32px">
-          <div class="lb-title">Atlet Binaan Membela Daerah, Sekolah, dan Institusi</div>
+          <div class="lb-title">Membela Sekolah, Daerah, dan Institusi</div>
         </div>
         <p class="lb-note" id="lb-binaan-sum" style="margin:-6px 0 12px"></p>
         <div class="lb-box">
@@ -1802,13 +1805,15 @@ function renderMedali(d){
   const urut=l=>[...l].sort((a,b)=>total(b)-total(a)||b.emas-a.emas||b.perak-a.perak);
   const sum=(l,f)=>l.reduce((n,k)=>n+(f?k[f]:total(k)),0);
   const baris=l=>l.map((k,i)=>`<tr><td class="lb-no">${i+1}</td><td><div class="lb-name">${esc(k.nama)}</div><div class="lb-cat">${esc(k.keterangan)}</div></td><td class="n">${k.emas}</td><td class="n">${k.perak}</td><td class="n">${k.perunggu}</td><td class="n lb-poin">${total(k)}</td></tr>`).join('');
-  const l=urut(d.kejuaraan),b=urut(d.binaan||[]);
-  document.getElementById('ctr-medali').dataset.t=sum(l);
-  document.getElementById('lb-sum').innerHTML=[['Total medali',sum(l)],['Emas',sum(l,'emas')],['Perak',sum(l,'perak')],['Perunggu',sum(l,'perunggu')]].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+  const l=urut(d.kejuaraan),b=urut(d.binaan||[]),s=[...l,...b];
+  const ringkas=x=>`${sum(x)} medali: ${sum(x,'emas')} emas, ${sum(x,'perak')} perak, ${sum(x,'perunggu')} perunggu.`;
+  document.getElementById('ctr-medali').dataset.t=sum(s);
+  document.getElementById('lb-sum').innerHTML=[['Total medali',sum(s)],['Emas',sum(s,'emas')],['Perak',sum(s,'perak')],['Perunggu',sum(s,'perunggu')]].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
   document.getElementById('lb-tbody').innerHTML=baris(l);
   document.getElementById('lb-binaan').innerHTML=baris(b);
-  document.getElementById('lb-binaan-sum').textContent=`${sum(b)} medali (${sum(b,'emas')} emas, ${sum(b,'perak')} perak, ${sum(b,'perunggu')} perunggu), tidak termasuk dalam total di atas.`;
-  document.getElementById('lb-note').textContent=`Diperbarui ${d.diperbarui}. ${l.length} kejuaraan, diurutkan menurut jumlah medali.`;
+  document.getElementById('lb-klub-sum').textContent=ringkas(l);
+  document.getElementById('lb-binaan-sum').textContent=ringkas(b);
+  document.getElementById('lb-note').textContent=`Diperbarui ${d.diperbarui}. ${new Set(s.map(k=>k.nama)).size} kejuaraan, diurutkan menurut jumlah medali.`;
 }
 fetch(MEDALI_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(renderMedali).catch(()=>{
   document.getElementById('lb-tbody').innerHTML='<tr><td colspan="6">Data medali belum bisa dimuat. Coba muat ulang halaman.</td></tr>';

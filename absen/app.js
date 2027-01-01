@@ -7,11 +7,11 @@ const UJI = !API || new URLSearchParams(location.search).has('uji');
 const CONTOH = {
   pelatih: ['Pelatih Uji'], pin: '123456',
   atlet: [
-    ['1', 'Contoh Ayu', 'Pemula', 'SNP-UJI-7K3MQ9XW'], ['2', 'Contoh Bagus', 'Pemula', 'SNP-UJI-D4RTH6PA'],
-    ['3', 'Contoh Citra', 'Pemula', 'SNP-UJI-W8NEC2VJ'], ['4', 'Contoh Dewa', 'Pemula', 'SNP-UJI-Q5YFK7ZB'],
-    ['5', 'Contoh Eka', 'Remaja', 'SNP-UJI-M9GUS3LX'], ['6', 'Contoh Gita', 'Remaja', 'SNP-UJI-H2PVA8RD'],
-    ['7', 'Contoh Komang', 'Remaja', 'SNP-UJI-T6JWN4CE'], ['8', 'Contoh Made', 'Remaja', 'SNP-UJI-B3XQY5KF']
-  ].map(([no, nama, kelompok, kode]) => ({ no, nama, kelompok, kode }))
+    ['1', 'Contoh Ayu', 'SNP-UJI-7K3MQ9XW'], ['2', 'Contoh Bagus', 'SNP-UJI-D4RTH6PA'],
+    ['3', 'Contoh Citra', 'SNP-UJI-W8NEC2VJ'], ['4', 'Contoh Dewa', 'SNP-UJI-Q5YFK7ZB'],
+    ['5', 'Contoh Eka', 'SNP-UJI-M9GUS3LX'], ['6', 'Contoh Gita', 'SNP-UJI-H2PVA8RD'],
+    ['7', 'Contoh Komang', 'SNP-UJI-T6JWN4CE'], ['8', 'Contoh Made', 'SNP-UJI-B3XQY5KF']
+  ].map(([no, nama, kode]) => ({ no, nama, hari: '', kode }))
 };
 
 const $ = id => document.getElementById(id);
@@ -116,15 +116,21 @@ function tampil(paksa) {
   if (layar === 'vKartu') gambarKartu();
   gambar(); statusPita(); scrollTo(0, 0);
 }
+/* Hari Latihan kosong (atau tanpa nama hari) = atlet dijadwalkan di semua hari latihan. Di luar jadwalnya, atlet tidak dihitung Alpa. */
+const HARI = ['minggu', 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'];
+function terjadwal(a, tanggal) {
+  const t = String(a.hari || '').toLowerCase().replace(/[^a-z]/g, ''), ada = HARI.filter(h => t.includes(h));
+  return !ada.length || ada.includes(HARI[new Date(tanggal + 'T00:00').getDay()]);
+}
 function peserta(s) {
-  return S.atlet.filter(a => s.kelompok === 'Semua' || a.kelompok === s.kelompok || (s.catatan[a.no] && s.catatan[a.no].status !== 'Batal'));
+  return S.atlet.filter(a => terjadwal(a, s.tanggal) || (s.catatan[a.no] && s.catatan[a.no].status !== 'Batal'));
 }
 const statusAtlet = (s, a) => { const c = s.catatan[a.no]; return c && c.status !== 'Batal' ? c.status : 'Belum'; };
 function hitung(s) { const h = { Hadir: 0, Terlambat: 0, Izin: 0, Sakit: 0, Alpa: 0, Belum: 0 }; peserta(s).forEach(a => h[statusAtlet(s, a)]++); return h; }
 function gambarAngka(kotak, h, kunci) {
   kotak.replaceChildren(...kunci.map(k => { const d = el('div'); d.append(el('b', h[k]), el('span', k === 'Terlambat' ? 'Telat' : k)); return d; }));
 }
-const judul = s => `${tglPanjang(s.tanggal)}, ${s.jam} · ${s.kelompok === 'Semua' ? 'Semua kelompok' : s.kelompok}`;
+const judul = s => `${tglPanjang(s.tanggal)}, ${s.jam}`;
 function gambar() {
   const s = sesiAktif(); if (!s) return;
   const h = hitung(s);
@@ -133,11 +139,11 @@ function gambar() {
     $('judulSesi').textContent = judul(s);
     gambarAngka($('angka'), h, ['Hadir', 'Terlambat', 'Izin', 'Sakit', 'Belum']);
     const cari = $('iCari').value.trim().toLowerCase();
-    // Saat mencari, tampilkan semua atlet agar atlet kelompok lain juga bisa dicatat.
+    // Saat mencari, tampilkan semua atlet agar atlet di luar jadwal juga bisa dicatat.
     const isi = (cari ? S.atlet.filter(a => a.nama.toLowerCase().includes(cari)) : peserta(s)).map(a => {
       const st = statusAtlet(s, a), c = s.catatan[a.no];
       const b = el('button'), nm = el('span', a.nama, 'nm');
-      nm.append(el('small', a.kelompok + (st !== 'Belum' && c.jam ? ` · ${c.jam} · ${c.cara}` : '')));
+      nm.append(el('small', 'No. ' + a.no + (st !== 'Belum' && c.jam ? ` · ${c.jam} · ${c.cara}` : '')));
       b.append(nm, el('span', st, 'st ' + st)); b.onclick = () => pilihStatus(a);
       const li = el('li'); li.append(b); return li;
     });
@@ -190,14 +196,16 @@ $('fMasuk').onsubmit = async e => {
 /* ── Sesi ── */
 function siapkanSesi() {
   $('iTgl').value = tglIni(); $('iJam').value = dua(new Date().getHours()) + ':00';
-  $('iKel').replaceChildren(new Option('Semua kelompok', 'Semua'), ...[...new Set(S.atlet.map(a => a.kelompok).filter(Boolean))].sort().map(k => new Option(k, k)));
+  infoJadwal();
 }
+function infoJadwal() { const t = $('iTgl').value; $('ketJadwal').textContent = t ? `${S.atlet.filter(a => terjadwal(a, t)).length} atlet dijadwalkan pada ${tglPanjang(t)}.` : ''; }
+$('iTgl').onchange = infoJadwal;
 $('fSesi').onsubmit = e => {
   e.preventDefault();
-  const tanggal = $('iTgl').value, jam = $('iJam').value, kelompok = $('iKel').value;
-  const id = `${tanggal}_${jam}_${kelompok}`; // HP lain yang membuka sesi yang sama akan bergabung
+  const tanggal = $('iTgl').value, jam = $('iJam').value;
+  const id = `${tanggal}_${jam}`; // HP lain yang membuka sesi yang sama akan bergabung
   const lama = S.sesi[id];
-  S.sesi[id] = { id, tanggal, jam, kelompok, toleransi: +$('iTol').value, status: 'Buka', oleh: S.pelatih, ubah: Date.now(), kirim: false, catatan: lama ? lama.catatan : {} };
+  S.sesi[id] = { id, tanggal, jam, toleransi: +$('iTol').value, status: 'Buka', oleh: S.pelatih, ubah: Date.now(), kirim: false, catatan: lama ? lama.catatan : {} };
   S.aktif = id; simpan(); tab('Pindai'); tampil(); nyalakanKamera(); sinkron();
 };
 $('bTutup').onclick = () => {
@@ -274,7 +282,7 @@ function terbaca(kode) {
   const batas = new Date(`${s.tanggal}T${s.jam}`).getTime() + s.toleransi * 60000;
   const st = kini > batas ? 'Terlambat' : 'Hadir';
   catat(s, a, st, 'QR'); simpan();
-  hasil(a.nama, `${st} · ${s.catatan[a.no].jam} · ${a.kelompok}`, st, true); gambar(); sinkron();
+  hasil(a.nama, `${st} · ${s.catatan[a.no].jam}`, st, true); gambar(); sinkron();
 }
 function hasil(nama, ket, kelas, baik) {
   const h = $('hasil'); h.className = kelas; h.replaceChildren(el('b', nama), el('span', ket));
@@ -304,7 +312,7 @@ function gambarKartu() {
   $('lembar').replaceChildren(...S.atlet.filter(a => a.kode).map(a => {
     const k = el('div', null, 'kartu'), at = el('div', null, 'at'), logo = el('img'), kr = el('div', null, 'kr'), qr = el('div', null, 'qr');
     logo.src = '../assets/img/logo-bulat.webp'; logo.alt = ''; at.append(logo, 'SNIPER PETANQUE CLUB');
-    kr.append(el('b', a.nama), el('span', a.kelompok), el('span', 'No. ' + a.no));
+    kr.append(el('b', a.nama), el('span', 'No. ' + a.no));
     const q = qrcode(0, 'M'); q.addData(a.kode); q.make();
     qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); // hanya kotak-kotak, tanpa teks dari data
     k.append(at, kr, qr, el('div', '© Gede Wirabuana Putra dan SNIPER Petanque Club', 'bw')); return k;

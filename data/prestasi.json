@@ -1,12 +1,33 @@
 {
-  "diperbarui": "31 Desember 2026",
+  "diperbarui": "1 Januari 2027",
   "kejuaraan": [
+    {
+      "nama": "Porjar Kota Denpasar 2026",
+      "keterangan": "Juara Umum SD, SMP, dan SMA · 27–31 Maret 2026",
+      "emas": 17,
+      "perak": 9,
+      "perunggu": 11
+    },
+    {
+      "nama": "Porjar Provinsi Bali 2026",
+      "keterangan": "SD, SMP, dan SMA · Juni 2026",
+      "emas": 4,
+      "perak": 4,
+      "perunggu": 7
+    },
     {
       "nama": "Advaita Cup IX 2026",
       "keterangan": "Juara Umum 1 dan 2 · pelajar se-Bali · Tabanan, Juni 2026",
       "emas": 6,
       "perak": 1,
       "perunggu": 1
+    },
+    {
+      "nama": "Walikota Cup XVI 2026",
+      "keterangan": "Juara Umum I · Triple Open · 14–15 Maret 2026",
+      "emas": 2,
+      "perak": 2,
+      "perunggu": 2
     },
     {
       "nama": "Kejuaraan Rektor Undiksha Cup 2026",
@@ -16,15 +37,8 @@
       "perunggu": 3
     },
     {
-      "nama": "Walikota Cup XVI 2026",
-      "keterangan": "Juara Umum I · Triple Open · 14–15 Maret 2026",
-      "emas": 1,
-      "perak": 2,
-      "perunggu": 1
-    },
-    {
       "nama": "FOPI Denpasar Cup III Khusus Pemula 2026",
-      "keterangan": "Bersama SDN 2 Sanur dan SMAN 7 Denpasar · 12–13 Desember 2026",
+      "keterangan": "Denpasar, 12–13 Desember 2026",
       "emas": 2,
       "perak": 1,
       "perunggu": 0
@@ -44,6 +58,13 @@
       "perunggu": 2
     },
     {
+      "nama": "Jimbarwana Petanque Competition ke-9 2026",
+      "keterangan": "Single Open dan Triple Open · Jembrana, 1–2 Agustus 2026",
+      "emas": 1,
+      "perak": 1,
+      "perunggu": 0
+    },
+    {
       "nama": "Year End IX Open Petanque Competition 2026",
       "keterangan": "Tabanan, 27–30 Desember 2026",
       "emas": 0,
@@ -52,7 +73,7 @@
     },
     {
       "nama": "Double Open Pelajar SD se-Kabupaten Gianyar 2026",
-      "keterangan": "Bersama SD Prima Mandiri · 12–13 Desember 2026",
+      "keterangan": "Gianyar, 12–13 Desember 2026",
       "emas": 0,
       "perak": 1,
       "perunggu": 1
@@ -79,8 +100,15 @@
       "perunggu": 2
     },
     {
-      "nama": "Jimbarwana Petanque Competition ke-9 2026",
-      "keterangan": "Single Open · Jembrana, 1–2 Agustus 2026",
+      "nama": "International Invitational Petanque Tournament UNESA 2026",
+      "keterangan": "Surabaya, Juli 2026",
+      "emas": 0,
+      "perak": 0,
+      "perunggu": 2
+    },
+    {
+      "nama": "UNDIKMA International Petanque Tournament ke-6 2026",
+      "keterangan": "Single Dosen Nasional · Mataram, Agustus 2026",
       "emas": 0,
       "perak": 1,
       "perunggu": 0
@@ -98,61 +126,17 @@
       "emas": 0,
       "perak": 0,
       "perunggu": 1
-    }
-  ],
-  "binaan": [
-    {
-      "nama": "Porjar Kota Denpasar 2026",
-      "keterangan": "Juara Umum SD, SMP, dan SMA · atlet membela sekolah · Maret 2026",
-      "emas": 17,
-      "perak": 9,
-      "perunggu": 11
-    },
-    {
-      "nama": "Porjar Provinsi Bali 2026",
-      "keterangan": "Kontingen Kota Denpasar (peringkat III) · SD, SMP, dan SMA · Juni 2026",
-      "emas": 4,
-      "perak": 4,
-      "perunggu": 7
-    },
-    {
-      "nama": "Walikota Cup XVI 2026",
-      "keterangan": "Triple Open · bersama SMA Dwijendra dan SD 8 Dangin Puri",
-      "emas": 1,
-      "perak": 0,
-      "perunggu": 1
-    },
-    {
-      "nama": "International Invitational Petanque Tournament UNESA 2026",
-      "keterangan": "Tim Kota Denpasar · Surabaya, Juli 2026",
-      "emas": 0,
-      "perak": 0,
-      "perunggu": 2
-    },
-    {
-      "nama": "Jimbarwana Petanque Competition ke-9 2026",
-      "keterangan": "Triple Open · mewakili Kabupaten Badung",
-      "emas": 1,
-      "perak": 0,
-      "perunggu": 0
-    },
-    {
-      "nama": "UNDIKMA International Petanque Tournament ke-6 2026",
-      "keterangan": "Single Dosen Nasional · mewakili Poltekkes Kartini Bali · Mataram, Agustus 2026",
-      "emas": 0,
-      "perak": 1,
-      "perunggu": 0
     },
     {
       "nama": "Kejuaraan Nasional Petanque 2026",
-      "keterangan": "Beregu Putra · kontingen Bali · Jakarta, 12–18 Oktober 2026",
+      "keterangan": "Beregu Putra · Jakarta, 12–18 Oktober 2026",
       "emas": 0,
       "perak": 0,
       "perunggu": 1
     },
     {
       "nama": "KONI Cup Denpasar 2026",
-      "keterangan": "Beregu Putri · Tim Kota Denpasar · 28–29 November 2026",
+      "keterangan": "Beregu Putri · 28–29 November 2026",
       "emas": 0,
       "perak": 0,
       "perunggu": 1

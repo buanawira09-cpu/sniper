@@ -184,6 +184,7 @@ img{max-width:100%;height:auto;display:block}
   transform:scaleX(0);transition:transform .3s;transform-origin:left;
 }
 .h-stat:hover::after{transform:scaleX(1)}
+.hero-note{font-family:var(--fc);font-size:13px;letter-spacing:.5px;color:var(--gray);margin:12px 0 0}
 .h-val{font-family:var(--fd);font-size:34px;color:var(--red);line-height:1;display:block}
 .h-lbl{font-family:var(--fc);font-size:11px;letter-spacing:2px;color:var(--gray-lt);text-transform:uppercase;margin-top:3px}
 .hero-scroll{
@@ -471,9 +472,7 @@ footer{background:#3D2459;color:#fff;padding:36px 48px 24px;font-family:var(--fc
   .hero-stats{flex-direction:row;flex-wrap:wrap;width:auto;max-width:280px}
   .h-stat{flex:0 0 calc(50% - 1px);border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:10px 14px}
   .h-stat:nth-child(even){border-right:none}
-  .h-stat:nth-child(5){flex:0 0 100%;border-bottom:none;border-right:none}
-
-  .h-stat:last-child{border-bottom:none}
+  .h-stat:nth-last-child(-n+2){border-bottom:none}
   .h-val{font-size:22px}
   .h-lbl{font-size:11px;letter-spacing:1.5px}
 
@@ -930,8 +929,10 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
           <div class="h-stat"><span class="h-val"><span class="ctr" data-t="160">0</span>+</span><div class="h-lbl">Anggota Terdaftar</div></div>
           <div class="h-stat"><span class="h-val"><span class="ctr" id="ctr-medali" data-t="99">0</span></span><div class="h-lbl">Medali Atlet 2026</div></div>
           <div class="h-stat"><span class="h-val"><span class="ctr" data-t="6">0</span></span><div class="h-lbl">Lanes</div></div>
-          <div class="h-stat"><span class="h-val"><span class="ctr" data-t="5">0</span></span><div class="h-lbl">Pelatih Bersertifikat</div></div>
+          <div class="h-stat"><span class="h-val"><span class="ctr" data-t="8">0</span></span><div class="h-lbl">Pelatih</div></div>
+          <div class="h-stat"><span class="h-val"><span class="ctr" data-t="4">0</span></span><div class="h-lbl">Arbitre</div></div>
         </div>
+        <p class="hero-note">2 pelatih internasional · 5 pelatih daerah · 1 pelatih asal Prancis</p>
       </div>
       <div class="hero-scroll"><div class="scroll-bar"></div>Scroll</div>
     </div>
@@ -1160,9 +1161,9 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
       <div class="s-eye">Organisasi 2026–2030</div><div class="s-title">PENGURUS <span class="r">INTI</span></div>
       <div class="org-g"><div class="org-c"><div class="org-r">Pembina</div><div class="org-n">Agus Wirajaya, SE, S.Ag, CCH</div></div><div class="org-c"><div class="org-r">Pembina · Owner</div><div class="org-n">Gde Kagung Putra, SH, M.Si, AIFO-P</div></div><div class="org-c"><div class="org-r">Ketua Umum</div><div class="org-n">Gede Wirabuana Putra, S.KM, M.K.M, AIFO-P</div></div><div class="org-c"><div class="org-r">Ketua Harian</div><div class="org-n">Guseka Arya Cyuta, S.KM., M.I.Kom., M.Kes.</div></div><div class="org-c"><div class="org-r">Sekretaris Umum</div><div class="org-n">I Gusti Ayu Diah Savitri</div></div><div class="org-c"><div class="org-r">Bendahara Umum</div><div class="org-n">Ni Luh Samasti Kamalini</div></div></div>
       <div class="s-title" style="margin-top:36px">LEMBAGA <span class="p">PELATIH</span></div>
-      <div class="org-g"><div class="org-c"><div class="org-r">Kepala Pelatih</div><div class="org-n">Gde Kagung Putra, SH, M.Si, AIFO-P</div></div><div class="org-c"><div class="org-r">Wakil Kepala Pelatih</div><div class="org-n">Gede Wirabuana Putra, S.KM, M.K.M, AIFO-P</div></div><div class="org-c"><div class="org-r">Pelatih</div><div class="org-n">Julien Andre Roger Champommier</div></div><div class="org-c"><div class="org-r">Pelatih</div><div class="org-n">I Wayan Sutan Astapa</div></div><div class="org-c"><div class="org-r">Pelatih</div><div class="org-n">Agus Adi Maharta, SE., M.A.P</div></div><div class="org-c"><div class="org-r">Pelatih</div><div class="org-n">I Gusti Ngurah Agung Darmawan</div></div><div class="org-c"><div class="org-r">Pelatih</div><div class="org-n">Made Suaryasa</div></div><div class="org-c"><div class="org-r">Asisten Pelatih</div><div class="org-n">I Putu Satya Bhaktikrsnanda Aryana</div></div></div>
+      <div class="org-g"><div class="org-c"><div class="org-r">Kepala Pelatih · Internasional</div><div class="org-n">Gde Kagung Putra, SH, M.Si, AIFO-P</div></div><div class="org-c"><div class="org-r">Wakil Kepala Pelatih · Internasional</div><div class="org-n">Gede Wirabuana Putra, S.KM, M.K.M, AIFO-P</div></div><div class="org-c"><div class="org-r">Pelatih · Prancis</div><div class="org-n">Julien Andre Roger Champommier</div></div><div class="org-c"><div class="org-r">Pelatih Daerah</div><div class="org-n">I Wayan Sutan Astapa</div></div><div class="org-c"><div class="org-r">Pelatih Daerah</div><div class="org-n">Agus Adi Maharta, SE., M.A.P</div></div><div class="org-c"><div class="org-r">Pelatih Daerah</div><div class="org-n">I Gusti Ngurah Agung Darmawan</div></div><div class="org-c"><div class="org-r">Pelatih Daerah</div><div class="org-n">Made Suaryasa</div></div><div class="org-c"><div class="org-r">Pelatih Daerah</div><div class="org-n">I Putu Satya Bhaktikrsnanda Aryana</div></div></div>
       <div class="s-title" style="margin-top:36px">LEMBAGA <span class="r">ARBITRE</span></div>
-      <div class="org-g"><div class="org-c"><div class="org-r">Kepala Arbitre</div><div class="org-n">I Made Aridana</div></div><div class="org-c"><div class="org-r">Arbitre</div><div class="org-n">I Gusti Ayu Diah Savitri</div></div><div class="org-c"><div class="org-r">Arbitre</div><div class="org-n">Rasianus Riski Firdaus</div></div></div>
+      <div class="org-g"><div class="org-c"><div class="org-r">Kepala Arbitre</div><div class="org-n">I Made Aridana</div></div><div class="org-c"><div class="org-r">Arbitre</div><div class="org-n">I Gusti Ayu Diah Savitri</div></div><div class="org-c"><div class="org-r">Arbitre</div><div class="org-n">Rasianus Riski Firdaus</div></div><div class="org-c"><div class="org-r">Arbitre</div><div class="org-n">Putu Yudha Permana Putra</div></div></div>
     </div>
   </div>
   <!-- END ABOUT -->
@@ -1179,16 +1180,16 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
     <div style="padding:0 48px 52px">
       <ul class="ach-list" id="ach-list-visible">
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">📜</div><div><div class="ach-ttl">Hak Cipta SPECT, Sistem Manajemen Event Petanque</div><div class="ach-det">Tercatat di DJKI: EC002026287981, 20 Desember 2026.</div></div></li>
-        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">2 Emas, 1 Perak · FOPI Denpasar Cup III Khusus Pemula</div><div class="ach-det">Bersama SDN 2 Sanur dan SMAN 7 Denpasar, 12–13 Desember 2026.</div></div></li>
+        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">2 Emas, 1 Perak · FOPI Denpasar Cup III Khusus Pemula</div><div class="ach-det">Denpasar, 12–13 Desember 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥉</div><div><div class="ach-ttl">Perunggu Double Open Umum · Gianyar Petanque Series II</div><div class="ach-det">Tampaksiring, 13–15 November 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">📜</div><div><div class="ach-ttl">Hak Cipta Sistem Uji Kompetensi dan Rapor Atlet</div><div class="ach-det">Tercatat di DJKI: EC002026225513, 10 November 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">2 Emas, 3 Perunggu · Kejuaraan Rektor Undiksha Cup</div><div class="ach-det">Tingkat nasional: emas Double Pelajar dan Double Open. Buleleng, 23–25 Oktober 2026.</div></div></li>
-        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥈</div><div><div class="ach-ttl">Perak Single Open · Jimbarwana Petanque Competition ke-9</div><div class="ach-det">Negara, Jembrana, 1–2 Agustus 2026.</div></div></li>
+        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">1 Emas, 1 Perak · Jimbarwana Petanque Competition ke-9</div><div class="ach-det">Emas Triple Open dan perak Single Open. Negara, Jembrana, 1–2 Agustus 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">1 Emas, 2 Perunggu Double Open · Bangli Volcano Petanque Tournament II</div><div class="ach-det">Hampir memenuhi seluruh podium Double Open se-Bali.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🏆</div><div><div class="ach-ttl">Juara Umum 1 dan 2 · Advaita Cup IX</div><div class="ach-det">Kejuaraan pelajar se-Bali: 6 emas, 1 perak, 1 perunggu. Tabanan, Juni 2026.</div></div></li>
-        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">4 Emas, 4 Perak, 7 Perunggu · Porjar Provinsi Bali 2026</div><div class="ach-det">Raihan atlet SNIPER di kontingen Kota Denpasar, tingkat SD, SMP, dan SMA. Juni 2026.</div></div></li>
+        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">4 Emas, 4 Perak, 7 Perunggu · Porjar Provinsi Bali 2026</div><div class="ach-det">Raihan atlet SNIPER tingkat SD, SMP, dan SMA. Juni 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">Juara Umum Porjar Kota Denpasar 2026</div><div class="ach-det">Dominasi penuh SD, SMP, dan SMA — raihan medali terbanyak antar club di Kota Denpasar.</div></div></li>
-        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🏆</div><div><div class="ach-ttl">Juara Umum I Walikota Cup XVI</div><div class="ach-det">Triple Open SD, SMP, serta SMA/K dan Dewasa: 1 emas, 2 perak, 1 perunggu. Denpasar, 14–15 Maret 2026.</div></div></li>
+        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🏆</div><div><div class="ach-ttl">Juara Umum I Walikota Cup XVI</div><div class="ach-det">Triple Open SD, SMP, serta SMA/K dan Dewasa: 2 emas, 2 perak, 2 perunggu. Denpasar, 14–15 Maret 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🏆</div><div><div class="ach-ttl">Juara Umum I SMPC 2026</div><div class="ach-det">Sapta Marga Petanque Competition I antarklub se-Kota Denpasar: 1 emas, 2 perunggu. 24–25 Januari 2026.</div></div></li>
       </ul>
       <div id="ach-list-hidden" style="display:none">
@@ -1292,7 +1293,7 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
       <div class="cell photo-cell">
         <div class="pc-img"><img src="assets/img/lanes.webp" width="750" height="422" alt="6 Lanes Lapangan Semi Indoor" loading="lazy">
           <div class="pc-overlay"><div class="pc-lbl" style="color:#fdd">🎯 Zona Latihan</div><div class="pc-ttl">6 Lanes · Semi Indoor · Beratap Penuh</div></div></div>
-        <div class="pc-body">5 game lanes + 1 shooting lane. Latihan terstruktur oleh 5 pelatih bersertifikat, enam hari seminggu.</div>
+        <div class="pc-body">5 game lanes + 1 shooting lane. Latihan terstruktur oleh 8 pelatih, enam hari seminggu.</div>
       </div>
     </div>
     <div class="sec sec-border">
@@ -1302,12 +1303,12 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
         <div class="fac-item"><div class="fac-head">Kapasitas Lapangan <span>6 Lanes</span></div><div class="fac-track"><div class="fac-fill" data-w="85"></div></div></div>
         <div class="fac-item"><div class="fac-head">Fasilitas Beratap <span>Pertama di Bali</span></div><div class="fac-track"><div class="fac-fill" data-w="100"></div></div></div>
         <div class="fac-item"><div class="fac-head">Aksesibilitas Lokasi <span>Tanjung Bungkak</span></div><div class="fac-track"><div class="fac-fill" data-w="90"></div></div></div>
-        <div class="fac-item"><div class="fac-head">Kualitas Pelatih <span>5 Bersertifikat</span></div><div class="fac-track"><div class="fac-fill" data-w="95"></div></div></div>
+        <div class="fac-item"><div class="fac-head">Kualitas Pelatih <span>2 Internasional · 5 Daerah</span></div><div class="fac-track"><div class="fac-fill" data-w="95"></div></div></div>
       </div>
     </div>
     <div class="g3">
       <div class="cell cell-purple"><div class="cell-acc"></div><div style="font-size:28px;margin-bottom:10px">📍</div><div class="cell-lbl">Basecamp</div><div class="cell-body">Jl. Cempaka Putih, Gg. Sniper, Tanjung Bungkak, Denpasar. Lapangan pertama semi indoor di Bali.</div></div>
-      <div class="cell"><div class="cell-acc"></div><div style="font-size:28px;margin-bottom:10px">🎯</div><div class="cell-lbl">6 Lanes Aktif</div><div class="cell-body">5 game lanes + 1 shooting lane. Pelatihan terstruktur oleh 5 pelatih bersertifikat, enam hari seminggu.</div></div>
+      <div class="cell"><div class="cell-acc"></div><div style="font-size:28px;margin-bottom:10px">🎯</div><div class="cell-lbl">6 Lanes Aktif</div><div class="cell-body">5 game lanes + 1 shooting lane. Pelatihan terstruktur oleh 8 pelatih, enam hari seminggu.</div></div>
       <div class="cell cell-purple"><div class="cell-acc"></div><div style="font-size:28px;margin-bottom:10px">🏢</div><div class="cell-lbl">Sekretariat</div><div class="cell-body">Jl. Ir Ida Bagus Oka, Gg. Cluit No. 3, Panjer, Denpasar — pusat administrasi club.</div></div>
     </div>
   </div>
@@ -1571,23 +1572,11 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
           <div class="lb-title">Peringkat Perolehan Medali <span class="lb-badge">2026</span></div>
         </div>
         <div class="lb-sum" id="lb-sum"></div>
-        <p class="lb-note" style="margin:-8px 0 24px">Medali yang diraih atlet SNIPER, baik atas nama klub maupun saat membela sekolah, daerah, dan institusi. Medali beregu dihitung satu bila ada atlet SNIPER di dalam tim.</p>
-        <div class="lb-head"><div class="lb-title">Atas Nama Klub</div></div>
-        <p class="lb-note" id="lb-klub-sum" style="margin:-6px 0 12px"></p>
+        <p class="lb-note" style="margin:-8px 0 24px">Medali yang diraih atlet SNIPER di semua kejuaraan. Medali beregu dihitung satu bila ada atlet SNIPER di dalam tim.</p>
         <div class="lb-box">
           <table class="lb-table">
             <thead><tr><th style="width:44px">No</th><th>Kejuaraan</th><th class="n">Emas</th><th class="n">Perak</th><th class="n">Perunggu</th><th class="n">Total</th></tr></thead>
             <tbody id="lb-tbody"><tr><td colspan="6">Memuat data medali…</td></tr></tbody>
-          </table>
-        </div>
-        <div class="lb-head" style="margin-top:32px">
-          <div class="lb-title">Membela Sekolah, Daerah, dan Institusi</div>
-        </div>
-        <p class="lb-note" id="lb-binaan-sum" style="margin:-6px 0 12px"></p>
-        <div class="lb-box">
-          <table class="lb-table">
-            <thead><tr><th style="width:44px">No</th><th>Kejuaraan</th><th class="n">Emas</th><th class="n">Perak</th><th class="n">Perunggu</th><th class="n">Total</th></tr></thead>
-            <tbody id="lb-binaan"><tr><td colspan="6">Memuat data medali…</td></tr></tbody>
           </table>
         </div>
         <p class="lb-note" id="lb-note"></p>
@@ -1805,15 +1794,11 @@ function renderMedali(d){
   const urut=l=>[...l].sort((a,b)=>total(b)-total(a)||b.emas-a.emas||b.perak-a.perak);
   const sum=(l,f)=>l.reduce((n,k)=>n+(f?k[f]:total(k)),0);
   const baris=l=>l.map((k,i)=>`<tr><td class="lb-no">${i+1}</td><td><div class="lb-name">${esc(k.nama)}</div><div class="lb-cat">${esc(k.keterangan)}</div></td><td class="n">${k.emas}</td><td class="n">${k.perak}</td><td class="n">${k.perunggu}</td><td class="n lb-poin">${total(k)}</td></tr>`).join('');
-  const l=urut(d.kejuaraan),b=urut(d.binaan||[]),s=[...l,...b];
-  const ringkas=x=>`${sum(x)} medali: ${sum(x,'emas')} emas, ${sum(x,'perak')} perak, ${sum(x,'perunggu')} perunggu.`;
-  document.getElementById('ctr-medali').dataset.t=sum(s);
-  document.getElementById('lb-sum').innerHTML=[['Total medali',sum(s)],['Emas',sum(s,'emas')],['Perak',sum(s,'perak')],['Perunggu',sum(s,'perunggu')]].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+  const l=urut(d.kejuaraan);
+  document.getElementById('ctr-medali').dataset.t=sum(l);
+  document.getElementById('lb-sum').innerHTML=[['Total medali',sum(l)],['Emas',sum(l,'emas')],['Perak',sum(l,'perak')],['Perunggu',sum(l,'perunggu')]].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
   document.getElementById('lb-tbody').innerHTML=baris(l);
-  document.getElementById('lb-binaan').innerHTML=baris(b);
-  document.getElementById('lb-klub-sum').textContent=ringkas(l);
-  document.getElementById('lb-binaan-sum').textContent=ringkas(b);
-  document.getElementById('lb-note').textContent=`Diperbarui ${d.diperbarui}. ${new Set(s.map(k=>k.nama)).size} kejuaraan, diurutkan menurut jumlah medali.`;
+  document.getElementById('lb-note').textContent=`Diperbarui ${d.diperbarui}. ${l.length} kejuaraan, diurutkan menurut jumlah medali.`;
 }
 fetch(MEDALI_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(renderMedali).catch(()=>{
   document.getElementById('lb-tbody').innerHTML='<tr><td colspan="6">Data medali belum bisa dimuat. Coba muat ulang halaman.</td></tr>';

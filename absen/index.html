@@ -53,8 +53,8 @@ input,select{width:100%;min-height:48px;border:1px solid #999;border-radius:8px;
 .angka div{background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 2px}
 .angka b{display:block;font-size:22px;line-height:1.1}.angka span{font-size:13px;color:var(--gray)}
 ul{list-style:none}
-#daftar button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--border);min-height:60px;padding:8px 12px}
-#daftar .nm{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}#daftar small{display:block;font-weight:400;color:var(--gray);font-size:14px}
+#daftar button,#rDaftar li{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--border);min-height:60px;padding:8px 12px}
+#daftar .nm,#rDaftar .nm{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}#daftar small,#rDaftar small{display:block;font-weight:400;color:var(--gray);font-size:14px}
 .st{font-size:14px;font-weight:700;padding:3px 10px;border-radius:20px;color:#fff;background:#6b6b6b;white-space:nowrap}
 .st.Belum{background:#ececec;color:#444}
 .Hadir{background:var(--hadir)!important}.Terlambat{background:var(--telat)!important}.Izin{background:var(--izin)!important}.Sakit{background:var(--sakit)!important}.Alpa{background:var(--alpa)!important}.netral{background:#4a4a4a!important}.ganda{background:#6b4300!important}
@@ -99,11 +99,10 @@ footer{text-align:center;font-size:13px;color:var(--gray);padding:0 16px 28px}
 
 <section id="vSesi" hidden>
   <h1>Mulai sesi latihan</h1>
-  <p class="ket">Pindaian setelah batas terlambat tercatat sebagai Terlambat.</p>
+  <p class="ket">Atlet yang datang setelah jam mulai tercatat Terlambat, lengkap dengan jumlah menitnya.</p>
   <form id="fSesi">
     <div class="dua"><div><label for="iTgl">Tanggal</label><input id="iTgl" type="date" required></div>
     <div><label for="iJam">Jam mulai</label><input id="iJam" type="time" required></div></div>
-    <label for="iTol">Batas terlambat</label><select id="iTol"><option value="0">Tepat jam mulai</option><option value="10">10 menit</option><option value="15" selected>15 menit</option><option value="30">30 menit</option></select>
     <p class="ket" id="ketJadwal" style="margin:14px 0 0"></p>
     <button class="btn">Buka sesi</button>
   </form>
@@ -130,8 +129,9 @@ footer{text-align:center;font-size:13px;color:var(--gray);padding:0 16px 28px}
 <section id="vRingkas" hidden>
   <h1>Sesi ditutup</h1><p id="rSesi" class="ket"></p>
   <div class="persen" id="rPersen"></div><p id="rKet"></p>
-  <div class="angka" id="rAngka"></div><p id="rManual" class="ket" style="margin-top:12px"></p>
+  <div class="angka" id="rAngka"></div><p id="rManual" class="ket" style="margin:12px 0"></p>
   <button class="btn" id="bBaru">Sesi baru</button><button class="btn dua-nd" id="bBuka">Buka lagi sesi ini</button>
+  <ul id="rDaftar" style="margin-top:22px"></ul>
 </section>
 
 <section id="vKartu" hidden>
@@ -144,6 +144,6 @@ footer{text-align:center;font-size:13px;color:var(--gray);padding:0 16px 28px}
 <dialog id="dlg" aria-labelledby="dJudul"><h2 id="dJudul"></h2><p id="dIsi"></p><div id="dTombol"></div></dialog>
 <script src="vendor/jsQR.js"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

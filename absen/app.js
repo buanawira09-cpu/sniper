@@ -130,6 +130,16 @@ function hitung(s) { const h = { Hadir: 0, Terlambat: 0, Izin: 0, Sakit: 0, Alpa
 function gambarAngka(kotak, h, kunci) {
   kotak.replaceChildren(...kunci.map(k => { const d = el('div'); d.append(el('b', h[k]), el('span', k === 'Terlambat' ? 'Telat' : k)); return d; }));
 }
+/* Selisih menit terhadap jam mulai: positif = terlambat, negatif = lebih awal. */
+const menit = (s, t) => Math.floor(t / 60000) - Math.floor(new Date(`${s.tanggal}T${s.jam}`).getTime() / 60000);
+const lama = m => m < 60 ? `${m} menit` : `${Math.floor(m / 60)} jam${m % 60 ? ` ${m % 60} menit` : ''}`;
+function selisih(s, c) {
+  if (!['Hadir', 'Terlambat'].includes(c.status)) return '';
+  const m = menit(s, c.ubah);
+  // Catatan manual: jamnya adalah saat pelatih mencatat, jadi hanya dipakai bila ditandai Terlambat.
+  if (c.cara !== 'QR') return c.status === 'Terlambat' && m > 0 ? `terlambat ${lama(m)}` : '';
+  return m > 0 ? `terlambat ${lama(m)}` : m < 0 ? `${lama(-m)} lebih awal` : 'tepat waktu';
+}
 const judul = s => `${tglPanjang(s.tanggal)}, ${s.jam}`;
 function gambar() {
   const s = sesiAktif(); if (!s) return;
@@ -143,7 +153,7 @@ function gambar() {
     const isi = (cari ? S.atlet.filter(a => a.nama.toLowerCase().includes(cari)) : peserta(s)).map(a => {
       const st = statusAtlet(s, a), c = s.catatan[a.no];
       const b = el('button'), nm = el('span', a.nama, 'nm');
-      nm.append(el('small', 'No. ' + a.no + (st !== 'Belum' && c.jam ? ` · ${c.jam} · ${c.cara}` : '')));
+      nm.append(el('small', 'No. ' + a.no + (st !== 'Belum' && c.jam ? ` · ${c.jam} · ${selisih(s, c) || c.cara}` : '')));
       b.append(nm, el('span', st, 'st ' + st)); b.onclick = () => pilihStatus(a);
       const li = el('li'); li.append(b); return li;
     });
@@ -155,6 +165,13 @@ function gambar() {
     $('rPersen').textContent = (n ? Math.round(hadir / n * 100) : 0) + '%';
     $('rKet').textContent = `${hadir} dari ${n} atlet hadir.`;
     gambarAngka($('rAngka'), h, ['Hadir', 'Terlambat', 'Izin', 'Sakit', 'Alpa']);
+    const urut = ['Terlambat', 'Hadir', 'Izin', 'Sakit', 'Alpa', 'Belum'];
+    $('rDaftar').replaceChildren(...peserta(s).map(a => ({ a, st: statusAtlet(s, a), c: s.catatan[a.no] }))
+      .sort((x, y) => urut.indexOf(x.st) - urut.indexOf(y.st) || (['Terlambat', 'Hadir'].includes(x.st) ? y.c.ubah - x.c.ubah : 0)).map(({ a, st, c }) => {
+        const li = el('li'), nm = el('span', a.nama, 'nm'), datang = ['Terlambat', 'Hadir'].includes(st);
+        nm.append(el('small', datang ? [c.jam, selisih(s, c), c.cara === 'Manual' ? 'dicatat manual' : ''].filter(Boolean).join(' · ') : ''));
+        li.append(nm, el('span', st, 'st ' + st)); return li;
+      }));
     const m = Object.values(s.catatan).filter(c => c.cara === 'Manual' && ['Hadir', 'Terlambat'].includes(c.status)).length;
     $('rManual').textContent = m ? `${m} kehadiran dicatat manual, bukan lewat kartu.` : 'Semua kehadiran dicatat lewat kartu.';
   }
@@ -195,7 +212,7 @@ $('fMasuk').onsubmit = async e => {
 
 /* ── Sesi ── */
 function siapkanSesi() {
-  $('iTgl').value = tglIni(); $('iJam').value = dua(new Date().getHours()) + ':00';
+  $('iTgl').value = tglIni(); $('iJam').value = dua(new Date(Date.now() + 1800000).getHours()) + ':00';
   infoJadwal();
 }
 function infoJadwal() { const t = $('iTgl').value; $('ketJadwal').textContent = t ? `${S.atlet.filter(a => terjadwal(a, t)).length} atlet dijadwalkan pada ${tglPanjang(t)}.` : ''; }
@@ -205,7 +222,7 @@ $('fSesi').onsubmit = e => {
   const tanggal = $('iTgl').value, jam = $('iJam').value;
   const id = `${tanggal}_${jam}`; // HP lain yang membuka sesi yang sama akan bergabung
   const lama = S.sesi[id];
-  S.sesi[id] = { id, tanggal, jam, toleransi: +$('iTol').value, status: 'Buka', oleh: S.pelatih, ubah: Date.now(), kirim: false, catatan: lama ? lama.catatan : {} };
+  S.sesi[id] = { id, tanggal, jam, toleransi: 0, status: 'Buka', oleh: S.pelatih, ubah: Date.now(), kirim: false, catatan: lama ? lama.catatan : {} };
   S.aktif = id; simpan(); tab('Pindai'); tampil(); nyalakanKamera(); sinkron();
 };
 $('bTutup').onclick = () => {
@@ -279,10 +296,9 @@ function terbaca(kode) {
   if (!a) return hasil('Kartu tidak dikenal', 'Kartu lama, atau bukan kartu SNIPER. Catat lewat Daftar atlet.', 'Alpa', false);
   const c = s.catatan[a.no];
   if (c && ['Hadir', 'Terlambat'].includes(c.status)) return hasil(a.nama, `Sudah absen pukul ${c.jam}`, 'ganda', false);
-  const batas = new Date(`${s.tanggal}T${s.jam}`).getTime() + s.toleransi * 60000;
-  const st = kini > batas ? 'Terlambat' : 'Hadir';
+  const st = menit(s, kini) > 0 ? 'Terlambat' : 'Hadir'; // tepat di menit jam mulai masih Hadir
   catat(s, a, st, 'QR'); simpan();
-  hasil(a.nama, `${st} · ${s.catatan[a.no].jam}`, st, true); gambar(); sinkron();
+  hasil(a.nama, st === 'Hadir' ? `Hadir · ${s.catatan[a.no].jam} · ${selisih(s, s.catatan[a.no])}` : `T${selisih(s, s.catatan[a.no]).slice(1)} · ${s.catatan[a.no].jam}`, st, true); gambar(); sinkron();
 }
 function hasil(nama, ket, kelas, baik) {
   const h = $('hasil'); h.className = kelas; h.replaceChildren(el('b', nama), el('span', ket));

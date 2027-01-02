@@ -731,6 +731,14 @@ footer{background:#3D2459;color:#fff;padding:36px 48px 24px;font-family:var(--fc
 @media(max-width:600px){
   [style*="grid-template-columns:repeat(4,1fr)"]{grid-template-columns:1fr!important}
 }
+/* ══ BUKTI NYATA ══ */
+.bukti-g{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px;align-items:start}
+.bukti{margin:0}
+.bukti a{display:block;border:1.5px solid var(--border-lt);border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.bukti img{width:100%;height:auto;display:block}
+.bukti figcaption{margin-top:10px;font-family:var(--fc);font-size:13px;line-height:1.45;color:var(--gray)}
+.bukti b{display:block;font-size:15px;color:var(--dark)}
+@media(max-width:600px){.bukti-g{grid-template-columns:1fr 1fr;gap:22px 14px}}
 /* ══ REKAP MEDALI ══ */
 .lb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px}
 .lb-title{font-family:var(--fc);font-size:11px;font-weight:700;letter-spacing:2px;color:var(--dark);text-transform:uppercase;display:flex;align-items:center;gap:8px}
@@ -1055,7 +1063,7 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
 
     <div class="g4">
       <div class="cell cell-red"><div class="cell-acc"></div><div class="cell-num">2024</div><div class="cell-lbl">Emas Nasional Pertama</div><div class="cell-body">Medali emas pertama SNIPER di kejuaraan level nasional.</div></div>
-      <div class="cell cell-purple"><div class="cell-acc"></div><div class="cell-num p">HKI</div><div class="cell-lbl">Hak Cipta Tercatat DJKI</div><div class="cell-body">Karya branding SNIPER tercatat sebagai ciptaan (EC002025053327, Mei 2025).</div></div>
+      <div class="cell cell-purple"><div class="cell-acc"></div><div class="cell-num p">HKI</div><div class="cell-lbl">Hak Cipta Tercatat DJKI</div><div class="cell-body">Lima karya SNIPER tercatat sebagai ciptaan: branding, website, jingle, rapor atlet, dan SPECT.</div></div>
       <div class="cell"><div class="cell-acc"></div><div class="cell-num">Rp0</div><div class="cell-lbl">Iuran Bulanan</div><div class="cell-body">160+ anggota terdaftar sejak 2023, semuanya tanpa iuran bulanan.</div></div>
       <div class="cell cell-purple"><div class="cell-acc"></div><div class="cell-num p">13+</div><div class="cell-lbl">Mitra Strategis</div><div class="cell-body">Ekosistem kemitraan di 6 sektor dari infrastruktur hingga internasional.</div></div>
     </div>
@@ -1215,56 +1223,13 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
       <div class="s-eye" style="margin-bottom:14px">Dokumentasi Prestasi</div>
       <div class="s-title" style="margin-bottom:24px">BUKTI <span class="r">NYATA</span></div>
 
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start">
-
-        <!-- Kolom 1: Infografis Medali -->
-        <div>
-          <div style="font-family:var(--fc);font-size:11px;letter-spacing:2px;color:var(--purple-dk);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px">
-            <span style="display:inline-block;width:14px;height:2px;background:var(--purple)"></span>
-            Infografis Porjar 2026
-          </div>
-          <div style="border:1.5px solid var(--border-lt);border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)">
-            <img src="assets/img/infografis-porjar-2026.webp" width="448" height="560" alt="Medali SNIPER di Porjar Kota Denpasar 2026" style="width:100%;display:block" loading="lazy">
-          </div>
-          <p style="margin-top:8px;font-family:var(--fc);font-size:11px;letter-spacing:1.5px;color:var(--gray-lt);text-transform:uppercase;text-align:center">37 Medali · 17 Emas · 9 Perak · 11 Perunggu</p>
-        </div>
-
-        <!-- Kolom 2: HKI Branding -->
-        <div>
-          <div style="font-family:var(--fc);font-size:11px;letter-spacing:2px;color:var(--purple-dk);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px">
-            <span style="display:inline-block;width:14px;height:2px;background:var(--purple)"></span>
-            HKI Branding · EC002025053327
-          </div>
-          <div style="border:1.5px solid var(--purple);border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(138,110,140,.15)">
-            <img src="assets/img/hki-branding.webp" width="776" height="1100" alt="Sertifikat HKI Branding SNIPER Petanque Club — EC002025053327" style="width:100%;display:block" loading="lazy">
-          </div>
-          <p style="margin-top:8px;font-family:var(--fc);font-size:11px;letter-spacing:1.5px;color:var(--gray-lt);text-transform:uppercase;text-align:center">Branding · DJKI · 22 Mei 2025</p>
-        </div>
-
-        <!-- Kolom 3: HKI Jingle -->
-        <div>
-          <div style="font-family:var(--fc);font-size:11px;letter-spacing:2px;color:var(--purple-dk);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px">
-            <span style="display:inline-block;width:14px;height:2px;background:var(--red)"></span>
-            HKI Jingle · EC002026066021
-          </div>
-          <div style="border:1.5px solid var(--red);border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(233,38,38,.12)">
-            <img src="assets/img/hki-jingle.webp" width="780" height="1100" alt="Sertifikat HKI Jingle SNIPER Petanque Club — EC002026066021" style="width:100%;display:block" loading="lazy">
-          </div>
-          <p style="margin-top:8px;font-family:var(--fc);font-size:11px;letter-spacing:1.5px;color:var(--gray-lt);text-transform:uppercase;text-align:center">Lagu · DJKI · 18 Mei 2026</p>
-        </div>
-
-        <!-- Kolom 4: HKI Website -->
-        <div>
-          <div style="font-family:var(--fc);font-size:11px;letter-spacing:2px;color:var(--purple-dk);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px">
-            <span style="display:inline-block;width:14px;height:2px;background:var(--purple)"></span>
-            HKI Website · EC002026066006
-          </div>
-          <div style="border:1.5px solid var(--purple);border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(138,110,140,.15)">
-            <img src="assets/img/hki-website.webp" width="772" height="1100" alt="Sertifikat HKI Website SNIPER Petanque Club — EC002026066006" style="width:100%;display:block" loading="lazy">
-          </div>
-          <p style="margin-top:8px;font-family:var(--fc);font-size:11px;letter-spacing:1.5px;color:var(--gray-lt);text-transform:uppercase;text-align:center">Program Komputer · DJKI · 18 Mei 2026</p>
-        </div>
-
+      <div class="bukti-g">
+        <figure class="bukti"><a href="assets/img/infografis-porjar-2026.webp" target="_blank" rel="noopener"><img src="assets/img/infografis-porjar-2026.webp" width="448" height="560" alt="Infografis medali SNIPER di Porjar Kota Denpasar 2026" loading="lazy"></a><figcaption><b>Infografis Porjar 2026</b>37 medali: 17 emas, 9 perak, 11 perunggu</figcaption></figure>
+        <figure class="bukti"><a href="assets/img/hki-spect.webp" target="_blank" rel="noopener"><img src="assets/img/hki-spect.webp" width="778" height="1100" alt="Surat Pencatatan Ciptaan SPECT, EC002026287981" loading="lazy"></a><figcaption><b>Hak Cipta SPECT</b>EC002026287981<br>Program komputer · 20 Desember 2026</figcaption></figure>
+        <figure class="bukti"><a href="assets/img/hki-rapor.webp" target="_blank" rel="noopener"><img src="assets/img/hki-rapor.webp" width="778" height="1100" alt="Surat Pencatatan Ciptaan Uji Kompetensi dan Rapor Atlet, EC002026225513" loading="lazy"></a><figcaption><b>Hak Cipta Uji Kompetensi dan Rapor Atlet</b>EC002026225513<br>Kompilasi data · 10 November 2026</figcaption></figure>
+        <figure class="bukti"><a href="assets/img/hki-website.webp" target="_blank" rel="noopener"><img src="assets/img/hki-website.webp" width="772" height="1100" alt="Surat Pencatatan Ciptaan Website SNIPER, EC002026066006" loading="lazy"></a><figcaption><b>Hak Cipta Website SNIPER</b>EC002026066006<br>Program komputer · 18 Mei 2026</figcaption></figure>
+        <figure class="bukti"><a href="assets/img/hki-jingle.webp" target="_blank" rel="noopener"><img src="assets/img/hki-jingle.webp" width="780" height="1100" alt="Surat Pencatatan Ciptaan Jingle SNIPER, EC002026066021" loading="lazy"></a><figcaption><b>Hak Cipta Jingle SNIPER</b>EC002026066021<br>Lagu · 18 Mei 2026</figcaption></figure>
+        <figure class="bukti"><a href="assets/img/hki-branding.webp" target="_blank" rel="noopener"><img src="assets/img/hki-branding.webp" width="776" height="1100" alt="Surat Pencatatan Ciptaan Branding SNIPER, EC002025053327" loading="lazy"></a><figcaption><b>Hak Cipta Branding SNIPER</b>EC002025053327<br>Seni umum · 22 Mei 2025</figcaption></figure>
       </div>
     </div>
 

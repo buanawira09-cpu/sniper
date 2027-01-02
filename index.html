@@ -731,6 +731,70 @@ footer{background:#3D2459;color:#fff;padding:36px 48px 24px;font-family:var(--fc
 @media(max-width:600px){
   [style*="grid-template-columns:repeat(4,1fr)"]{grid-template-columns:1fr!important}
 }
+/* ══ BUKTI NYATA ══ */
+.bukti-g{display:grid;grid-template-columns:240px 215px 1fr;gap:28px 40px;align-items:start}
+.bukti{margin:0}
+.bukti a{display:block;border:1.5px solid var(--border-lt);border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.bukti img{width:100%;height:auto;display:block}
+.bukti figcaption{margin-top:10px;font-family:var(--fc);font-size:13px;line-height:1.45;color:var(--gray)}
+.bukti b{display:block;font-size:15px;color:var(--dark)}
+.bukti-d h3{font-family:var(--fd);font-size:26px;font-weight:400;letter-spacing:1px;line-height:1.1;color:var(--black);margin:0 0 10px}
+.bukti-d ol{margin:0;padding:0;list-style:none;font-family:var(--fc);font-size:14px;color:var(--gray)}
+.bukti-d li{padding:7px 0;border-bottom:1px solid var(--border-lt)}
+.bukti-d li b{color:var(--dark);margin-right:6px}
+/* Sampul, dipakai di halaman dan di dalam buku */
+.bk-sampul{container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.35) 0,rgba(0,0,0,.05) 5%,rgba(255,255,255,.1) 7%,transparent 10%),#3D2459;border-radius:2px 8px 8px 2px}
+.bk-sampul::after{content:'';position:absolute;inset:4% 5% 4% 11%;border:1px solid rgba(255,255,255,.35);border-radius:3px}
+.bk-logo{width:36cqw;height:36cqw;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-left:6%}
+.bk-logo img{width:86%;height:86%;object-fit:contain;border-radius:50%}
+.bk-j{font-family:var(--fd);font-size:15cqw;line-height:1;letter-spacing:.04em;margin:9cqw 0 4cqw 6%}
+.bk-s{font-family:var(--fc);font-size:6.4cqw;font-weight:700;margin-left:6%}
+.bk-t{font-family:var(--fc);font-size:5.4cqw;color:rgba(255,255,255,.8);margin:2cqw 0 0 6%}
+.bk-mini{position:relative;width:100%;aspect-ratio:778/1100;padding:0;border:0;background:none;cursor:pointer;perspective:1100px;filter:drop-shadow(0 10px 16px rgba(61,36,89,.28))}
+.bk-mini-sampul,.bk-mini-isi{position:absolute;inset:0}
+.bk-mini-isi{inset:5px -5px -3px 3px;background:repeating-linear-gradient(90deg,#fff 0 1px,#d9d2c2 1px 2px);border-radius:0 5px 5px 0}
+.bk-mini-sampul{transform-origin:0 50%;transition:transform .5s ease}
+@media(hover:hover){.bk-mini:hover .bk-mini-sampul{transform:rotateY(-24deg)}}
+/* Buku terbuka */
+.buku-d{--t:min(74vh,calc(45vw*1100/778),860px);--l:calc(var(--t)*778/1100);width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgb(24,14,36);color:#fff;overflow:hidden}
+.buku-d[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.bk-tutup{position:absolute;top:14px;right:16px;z-index:5;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(24,14,36,.7);color:#fff;font-size:18px;cursor:pointer}
+.panggung{width:calc(var(--l)*2);height:var(--t);touch-action:pan-y;cursor:pointer}
+.buku{position:relative;width:100%;height:100%;perspective:2400px;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.buku.tertutup{transform:translateX(-25%)}
+.lembar{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1),z-index 0s .4s}
+.lembar.dibalik{transform:rotateY(-180deg)}
+.sisi{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 6px 6px 2px}
+.sisi:not(.bk-sampul){background:#FBF8F1;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.sisi.balik{transform:rotateY(180deg);border-radius:6px 2px 2px 6px}
+.sisi:not(.bk-sampul)::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 9%)}
+.sisi.balik::after{background:linear-gradient(270deg,rgba(0,0,0,.22),transparent 9%)!important}
+.sisi>img{width:100%;height:100%;display:block;object-fit:fill}
+.bk-info{container-type:inline-size;box-sizing:border-box;height:100%;padding:12% 14% 12% 11%;color:var(--dark);display:flex;flex-direction:column;justify-content:center;text-align:left}
+.bk-no{font-family:var(--fd);font-size:64px;line-height:1;color:var(--red)}
+.bk-info h3{font-family:var(--fd);font-weight:400;font-size:38px;line-height:1.05;letter-spacing:1px;margin:6px 0 12px;color:var(--black)}
+.bk-info p{font-size:15px;line-height:1.6;color:var(--gray);margin:0 0 20px}
+.bk-info dl{margin:0;font-family:var(--fc)}
+.bk-info dt{font-size:13px;color:var(--gray)}
+.bk-info dd{margin:0 0 10px;font-size:17px;font-weight:700}
+.bk-bawah{width:min(560px,92vw);text-align:center;font-family:var(--fc)}
+.bk-bawah p{margin:0 0 12px;min-height:22px;font-size:15px}
+.bk-nav{display:flex;gap:10px;justify-content:center}
+.bk-nav button,.bk-nav a{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:22px;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font-family:var(--fc);font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.bk-nav #bk-next{background:var(--red);border-color:var(--red)}
+.bk-nav button:disabled{opacity:.35;cursor:default}
+.bk-nav a:not([href]){opacity:.35}
+@media(max-width:1100px){.bukti-g{grid-template-columns:1fr 1fr;gap:24px 20px}.bukti-d{grid-column:1/-1}}
+@media(max-width:760px){
+  /* Layar sempit: satu halaman saja, keterangannya pindah ke bawah buku */
+  .buku-d{--t:min(66vh,calc(86vw*1100/778))}
+  .panggung{width:var(--l)}
+  .buku.tertutup{transform:none}
+  .lembar{left:0;width:100%}
+  .lembar.dibalik{visibility:hidden;transition:transform .9s cubic-bezier(.4,.1,.2,1),z-index 0s .4s,visibility 0s .75s}
+  .bk-nav{gap:8px}.bk-nav button,.bk-nav a{padding:0 13px}
+}
+@media(prefers-reduced-motion:reduce){.buku,.lembar,.bk-mini-sampul{transition:none!important}}
 /* ══ REKAP MEDALI ══ */
 .lb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px}
 .lb-title{font-family:var(--fc);font-size:11px;font-weight:700;letter-spacing:2px;color:var(--dark);text-transform:uppercase;display:flex;align-items:center;gap:8px}
@@ -1055,7 +1119,7 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
 
     <div class="g4">
       <div class="cell cell-red"><div class="cell-acc"></div><div class="cell-num">2024</div><div class="cell-lbl">Emas Nasional Pertama</div><div class="cell-body">Medali emas pertama SNIPER di kejuaraan level nasional.</div></div>
-      <div class="cell cell-purple"><div class="cell-acc"></div><div class="cell-num p">HKI</div><div class="cell-lbl">Hak Cipta Tercatat DJKI</div><div class="cell-body">Karya branding SNIPER tercatat sebagai ciptaan (EC002025053327, Mei 2025).</div></div>
+      <div class="cell cell-purple"><div class="cell-acc"></div><div class="cell-num p">HKI</div><div class="cell-lbl">Hak Cipta Tercatat DJKI</div><div class="cell-body">Lima karya SNIPER tercatat sebagai ciptaan: branding, website, jingle, rapor atlet, dan SPECT.</div></div>
       <div class="cell"><div class="cell-acc"></div><div class="cell-num">Rp0</div><div class="cell-lbl">Iuran Bulanan</div><div class="cell-body">160+ anggota terdaftar sejak 2023, semuanya tanpa iuran bulanan.</div></div>
       <div class="cell cell-purple"><div class="cell-acc"></div><div class="cell-num p">13+</div><div class="cell-lbl">Mitra Strategis</div><div class="cell-body">Ekosistem kemitraan di 6 sektor dari infrastruktur hingga internasional.</div></div>
     </div>
@@ -1215,56 +1279,10 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
       <div class="s-eye" style="margin-bottom:14px">Dokumentasi Prestasi</div>
       <div class="s-title" style="margin-bottom:24px">BUKTI <span class="r">NYATA</span></div>
 
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start">
-
-        <!-- Kolom 1: Infografis Medali -->
-        <div>
-          <div style="font-family:var(--fc);font-size:11px;letter-spacing:2px;color:var(--purple-dk);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px">
-            <span style="display:inline-block;width:14px;height:2px;background:var(--purple)"></span>
-            Infografis Porjar 2026
-          </div>
-          <div style="border:1.5px solid var(--border-lt);border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)">
-            <img src="assets/img/infografis-porjar-2026.webp" width="448" height="560" alt="Medali SNIPER di Porjar Kota Denpasar 2026" style="width:100%;display:block" loading="lazy">
-          </div>
-          <p style="margin-top:8px;font-family:var(--fc);font-size:11px;letter-spacing:1.5px;color:var(--gray-lt);text-transform:uppercase;text-align:center">37 Medali · 17 Emas · 9 Perak · 11 Perunggu</p>
-        </div>
-
-        <!-- Kolom 2: HKI Branding -->
-        <div>
-          <div style="font-family:var(--fc);font-size:11px;letter-spacing:2px;color:var(--purple-dk);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px">
-            <span style="display:inline-block;width:14px;height:2px;background:var(--purple)"></span>
-            HKI Branding · EC002025053327
-          </div>
-          <div style="border:1.5px solid var(--purple);border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(138,110,140,.15)">
-            <img src="assets/img/hki-branding.webp" width="776" height="1100" alt="Sertifikat HKI Branding SNIPER Petanque Club — EC002025053327" style="width:100%;display:block" loading="lazy">
-          </div>
-          <p style="margin-top:8px;font-family:var(--fc);font-size:11px;letter-spacing:1.5px;color:var(--gray-lt);text-transform:uppercase;text-align:center">Branding · DJKI · 22 Mei 2025</p>
-        </div>
-
-        <!-- Kolom 3: HKI Jingle -->
-        <div>
-          <div style="font-family:var(--fc);font-size:11px;letter-spacing:2px;color:var(--purple-dk);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px">
-            <span style="display:inline-block;width:14px;height:2px;background:var(--red)"></span>
-            HKI Jingle · EC002026066021
-          </div>
-          <div style="border:1.5px solid var(--red);border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(233,38,38,.12)">
-            <img src="assets/img/hki-jingle.webp" width="780" height="1100" alt="Sertifikat HKI Jingle SNIPER Petanque Club — EC002026066021" style="width:100%;display:block" loading="lazy">
-          </div>
-          <p style="margin-top:8px;font-family:var(--fc);font-size:11px;letter-spacing:1.5px;color:var(--gray-lt);text-transform:uppercase;text-align:center">Lagu · DJKI · 18 Mei 2026</p>
-        </div>
-
-        <!-- Kolom 4: HKI Website -->
-        <div>
-          <div style="font-family:var(--fc);font-size:11px;letter-spacing:2px;color:var(--purple-dk);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px">
-            <span style="display:inline-block;width:14px;height:2px;background:var(--purple)"></span>
-            HKI Website · EC002026066006
-          </div>
-          <div style="border:1.5px solid var(--purple);border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(138,110,140,.15)">
-            <img src="assets/img/hki-website.webp" width="772" height="1100" alt="Sertifikat HKI Website SNIPER Petanque Club — EC002026066006" style="width:100%;display:block" loading="lazy">
-          </div>
-          <p style="margin-top:8px;font-family:var(--fc);font-size:11px;letter-spacing:1.5px;color:var(--gray-lt);text-transform:uppercase;text-align:center">Program Komputer · DJKI · 18 Mei 2026</p>
-        </div>
-
+      <div class="bukti-g">
+        <figure class="bukti"><a href="assets/img/infografis-porjar-2026.webp" target="_blank" rel="noopener"><img src="assets/img/infografis-porjar-2026.webp" width="448" height="560" alt="Infografis medali SNIPER di Porjar Kota Denpasar 2026" loading="lazy"></a><figcaption><b>Infografis Porjar 2026</b>37 medali: 17 emas, 9 perak, 11 perunggu</figcaption></figure>
+        <button class="bk-mini" onclick="bukaBuku()" aria-label="Buka buku kumpulan hak cipta SNIPER"><span class="bk-mini-isi" aria-hidden="true"></span><span class="bk-mini-sampul bk-sampul"><span class="bk-logo"><img src="assets/img/logo-bulat.webp" width="160" height="160" alt=""></span><span class="bk-j">KUMPULAN<br>HAK CIPTA</span><span class="bk-s">SNIPER Petanque Club</span><span class="bk-t">5 karya tercatat di DJKI</span></span></button>
+        <div class="bukti-d"><h3>Lima hak cipta tercatat</h3><ol><li><b>Branding Organisasi</b> EC002025053327</li><li><b>Website SNIPER</b> EC002026066006</li><li><b>Jingle SNIPER</b> EC002026066021</li><li><b>Uji Kompetensi dan Rapor Atlet</b> EC002026225513</li><li><b>SPECT</b> EC002026287981</li></ol><button class="more-btn" onclick="bukaBuku()">Buka buku HKI</button></div>
       </div>
     </div>
 
@@ -1607,6 +1625,25 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
   </a>
 </div>
 
+<!-- BUKU HKI -->
+<dialog class="buku-d" id="buku-d" aria-label="Kumpulan hak cipta SNIPER">
+  <button class="bk-tutup" onclick="document.getElementById('buku-d').close()" aria-label="Tutup buku">✕</button>
+  <div class="panggung" id="panggung">
+    <div class="buku" id="buku">
+        <div class="lembar"><div class="sisi depan bk-sampul"><span class="bk-logo"><img src="assets/img/logo-bulat.webp" width="160" height="160" alt=""></span><span class="bk-j">KUMPULAN<br>HAK CIPTA</span><span class="bk-s">SNIPER Petanque Club</span><span class="bk-t">5 karya tercatat di DJKI</span></div><div class="sisi balik"><div class="bk-info"><span class="bk-no">1</span><h3>Branding Organisasi</h3><p>Branding resmi organisasi SNIPER Petanque Club.</p><dl><dt>Nomor</dt><dd>EC002025053327</dd><dt>Tanggal permohonan</dt><dd>22 Mei 2025</dd><dt>Jenis ciptaan</dt><dd>Seni umum</dd></dl></div></div></div>
+        <div class="lembar" data-judul="Branding Organisasi" data-nomor="EC002025053327" data-tanggal="22 Mei 2025"><div class="sisi depan"><img src="assets/img/hki-branding.webp" width="776" height="1100" alt="Surat Pencatatan Ciptaan Branding Organisasi, EC002025053327" loading="lazy"></div><div class="sisi balik"><div class="bk-info"><span class="bk-no">2</span><h3>Website SNIPER</h3><p>Website resmi SNIPER Petanque Club Denpasar.</p><dl><dt>Nomor</dt><dd>EC002026066006</dd><dt>Tanggal permohonan</dt><dd>18 Mei 2026</dd><dt>Jenis ciptaan</dt><dd>Program komputer</dd></dl></div></div></div>
+        <div class="lembar" data-judul="Website SNIPER" data-nomor="EC002026066006" data-tanggal="18 Mei 2026"><div class="sisi depan"><img src="assets/img/hki-website.webp" width="772" height="1100" alt="Surat Pencatatan Ciptaan Website SNIPER, EC002026066006" loading="lazy"></div><div class="sisi balik"><div class="bk-info"><span class="bk-no">3</span><h3>Jingle SNIPER</h3><p>Jingle resmi SNIPER Petanque Club.</p><dl><dt>Nomor</dt><dd>EC002026066021</dd><dt>Tanggal permohonan</dt><dd>18 Mei 2026</dd><dt>Jenis ciptaan</dt><dd>Lagu (musik dengan teks)</dd></dl></div></div></div>
+        <div class="lembar" data-judul="Jingle SNIPER" data-nomor="EC002026066021" data-tanggal="18 Mei 2026"><div class="sisi depan"><img src="assets/img/hki-jingle.webp" width="780" height="1100" alt="Surat Pencatatan Ciptaan Jingle SNIPER, EC002026066021" loading="lazy"></div><div class="sisi balik"><div class="bk-info"><span class="bk-no">4</span><h3>Uji Kompetensi dan Rapor Atlet</h3><p>Pedoman ujian keterampilan teknik, buku rapor atlet, dan rapor online.</p><dl><dt>Nomor</dt><dd>EC002026225513</dd><dt>Tanggal permohonan</dt><dd>10 November 2026</dd><dt>Jenis ciptaan</dt><dd>Kompilasi ciptaan / data</dd></dl></div></div></div>
+        <div class="lembar" data-judul="Uji Kompetensi dan Rapor Atlet" data-nomor="EC002026225513" data-tanggal="10 November 2026"><div class="sisi depan"><img src="assets/img/hki-rapor.webp" width="778" height="1100" alt="Surat Pencatatan Ciptaan Uji Kompetensi dan Rapor Atlet, EC002026225513" loading="lazy"></div><div class="sisi balik"><div class="bk-info"><span class="bk-no">5</span><h3>SPECT</h3><p>SNIPER Petanque Event Control Table, sistem manajemen event petanque berbasis web.</p><dl><dt>Nomor</dt><dd>EC002026287981</dd><dt>Tanggal permohonan</dt><dd>20 Desember 2026</dd><dt>Jenis ciptaan</dt><dd>Program komputer</dd></dl></div></div></div>
+        <div class="lembar" data-judul="SPECT" data-nomor="EC002026287981" data-tanggal="20 Desember 2026"><div class="sisi depan"><img src="assets/img/hki-spect.webp" width="778" height="1100" alt="Surat Pencatatan Ciptaan SPECT, EC002026287981" loading="lazy"></div></div>
+    </div>
+  </div>
+  <div class="bk-bawah">
+    <p id="bk-ket" aria-live="polite"></p>
+    <div class="bk-nav"><button id="bk-prev" onclick="keHalaman(hal-1)">‹ Sebelumnya</button><a id="bk-penuh" target="_blank" rel="noopener">Ukuran penuh</a><button id="bk-next" onclick="keHalaman(hal+1)">Berikutnya ›</button></div>
+  </div>
+</dialog>
+
   <!-- MOBILE BOTTOM NAV -->
   <nav class="mob-nav" id="mob-nav" aria-label="Navigasi utama">
     <div class="mob-nav-inner">
@@ -1742,6 +1779,34 @@ function renderMedali(d){
 fetch(MEDALI_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(renderMedali).catch(()=>{
   document.getElementById('lb-tbody').innerHTML='<tr><td colspan="6">Data medali belum bisa dimuat. Coba muat ulang halaman.</td></tr>';
 });
+// ═══ BUKU HKI ═══
+// Halaman 0 = sampul tertutup, 1 dan seterusnya = sertifikat. Tambah karya: salin satu .lembar.
+const bukuD=document.getElementById('buku-d'),buku=document.getElementById('buku'),lembar=[...buku.children];
+let hal=0;
+function keHalaman(n){
+  hal=Math.max(0,Math.min(lembar.length-1,n));
+  lembar.forEach((l,i)=>{const b=i<hal;l.classList.toggle('dibalik',b);l.style.zIndex=b?i+1:lembar.length-i;});
+  buku.classList.toggle('tertutup',hal===0);
+  const l=lembar[hal],a=document.getElementById('bk-penuh');
+  document.getElementById('bk-ket').textContent=hal?`${hal} dari ${lembar.length-1} · ${l.dataset.judul} · ${l.dataset.nomor}`:'Ketuk buku untuk membuka';
+  if(hal)a.href=l.querySelector('.depan img').getAttribute('src');else a.removeAttribute('href');
+  document.getElementById('bk-prev').disabled=hal===0;
+  document.getElementById('bk-next').disabled=hal===lembar.length-1;
+}
+function bukaBuku(){
+  keHalaman(0);bukuD.showModal();
+  buku.querySelectorAll('img').forEach(i=>{i.loading='eager';});
+  setTimeout(()=>{if(bukuD.open&&hal===0)keHalaman(1);},700);
+}
+bukuD.addEventListener('keydown',e=>{if(e.key==='ArrowRight')keHalaman(hal+1);if(e.key==='ArrowLeft')keHalaman(hal-1);});
+bukuD.addEventListener('click',e=>{if(e.target===bukuD)bukuD.close();});
+(()=>{
+  const g=document.getElementById('panggung');let x=null,geser=false;
+  g.addEventListener('pointerdown',e=>{x=e.clientX;geser=false;});
+  g.addEventListener('pointerup',e=>{if(x!==null&&Math.abs(e.clientX-x)>40){geser=true;keHalaman(hal+(e.clientX<x?1:-1));}x=null;});
+  g.addEventListener('dragstart',e=>e.preventDefault());
+  g.addEventListener('click',e=>{if(geser){geser=false;return;}const r=g.getBoundingClientRect(),kiri=e.clientX<r.left+r.width*(r.width>r.height?.5:.3);keHalaman(hal+(kiri&&hal?-1:1));});
+})();
 function toggleMedali(){
   const buka=!document.getElementById('lb-table').classList.toggle('lb-ringkas');
   const b=document.getElementById('lb-more');

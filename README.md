@@ -10,4 +10,6 @@ Website: https://sniperpetanque.my.id/
 
 Setiap halaman punya alamat sendiri: `#home`, `#about`, `#prestasi`, `#fasilitas`, `#shop`, `#partner`, `#join`, `#rapor`, `#spect`, `#kompetisi`.
 
+`rapor/` adalah Rapor Online (atlet dan dashboard pelatih). Datanya diambil dari Apps Script di spreadsheet rapor lewat fungsi `doPost`, dan PIN diperiksa di sana.
+
 Domain diatur lewat berkas `CNAME`. Jangan dihapus, karena alamat website akan putus.

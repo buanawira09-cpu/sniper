@@ -1523,8 +1523,7 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
   <div class="page" id="page-rapor">
     <div class="sec" style="padding-bottom:24px"><div class="s-eye">Sistem SNIPER</div><div class="s-title">RAPOR <span class="r">ATLET</span></div><p class="s-desc" style="margin-bottom:0">Hasil Ujian Keterampilan Teknik untuk setiap atlet SNIPER: nilai per tes, kekuatan, dan catatan pelatih.</p></div>
     <div class="app-wrap">
-      <div class="app-bar"><p>Masukkan <b>No urut</b> dan <b>PIN</b> dari pelatih.</p><a class="app-full" data-app-link="rapor" target="_blank" rel="noopener">Buka layar penuh ↗</a></div>
-      <div class="app-box" data-app="rapor" data-title="Rapor Online SNIPER"></div>
+      <div class="app-bar"><p>Masukkan <b>No urut</b> dan <b>PIN</b> dari pelatih.</p><a class="app-full" style="background:var(--red);color:#fff;font-size:16px;padding:12px 26px" href="rapor/">Buka rapor</a></div>
       <p class="app-note">Rapor hanya bisa dibuka dengan PIN atlet yang bersangkutan. Jangan bagikan PIN kepada orang lain. Setelah 5 kali salah, rapor terkunci 15 menit.<br>Lupa No urut atau PIN? <a class="lnk" href="https://wa.me/6285942944108?text=Halo%20SNIPER%2C%20saya%20perlu%20bantuan%20No%20urut%20atau%20PIN%20Rapor%20Atlet" target="_blank" rel="noopener">Hubungi SNIPER lewat WhatsApp</a>.</p>
     </div>
     <div class="stripe"></div>
@@ -1686,7 +1685,6 @@ const PM={'home':{id:'page-home',label:'Beranda'},'about':{id:'page-about',label
 // ═══ APLIKASI APPS SCRIPT YANG DITANAM ═══
 // Ganti alamat di sini bila deployment baru. Pakai alamat publik saja, jangan pernah ?mode=ct (Control Table).
 const APPS={
-  rapor:'https://script.google.com/macros/s/AKfycbya-77a4Swxr32HuP9TdKTG4W0PhsnjY7nNiL5am-qEEWCr7gCemGJp-xzZk_gSt-FgSA/exec',
   spect:'https://script.google.com/macros/s/AKfycbwUFuiHV_VjKlheyvGRMqAFl94Ng8WhhIZ4A0nI6x66l7Y81Vn3zGwK8GLhHNpGb_VuOg/exec'
 };
 document.querySelectorAll('[data-app-link]').forEach(a=>{a.href=APPS[a.dataset.appLink];});

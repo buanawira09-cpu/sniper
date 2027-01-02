@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#C8102E">
+<title>Rapor Online · SNIPER Petanque Club</title>
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#C8102E; --red-d:#8E0B20; --ink:#1A1A1A; --muted:#5C5C5C; --line:#E3E3E3; --soft:#F6F6F6; --bg:#FFFFFF;
+    --sb-bg:#E5F4E4; --sb-fg:#1E6B2E; --b-bg:#E7F1FB; --b-fg:#1F4E79; --c-bg:#F9EEDA; --c-fg:#7F5A00; --k-bg:#FBEBEB; --k-fg:#9C1C1C;
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.45}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+  header{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--red);padding-bottom:14px}
+  header img{width:56px;height:56px;border-radius:50%}
+  header .t1{font-weight:900;letter-spacing:2px;font-size:18px}
+  header .t2{font-weight:600;color:var(--muted);font-size:13px;letter-spacing:.5px}
+  h2{font-size:13px;letter-spacing:2px;color:var(--red);margin:26px 0 10px;font-weight:800;text-transform:uppercase}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+  form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-top:18px}
+  label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.5px}
+  input{width:100%;font:inherit;font-size:18px;font-weight:700;padding:11px 12px;border:1.5px solid #CFCFCF;border-radius:10px;outline:none;letter-spacing:2px}
+  input:focus{border-color:var(--red)}
+  button{font:inherit;font-weight:800;letter-spacing:1px;background:var(--red);color:#fff;border:0;border-radius:10px;padding:13px 22px;cursor:pointer}
+  button:hover{background:var(--red-d)} button:disabled{opacity:.6;cursor:wait}
+  .hint{color:var(--muted);font-size:13px;margin-top:10px}
+  .msg{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--k-bg);color:var(--k-fg);font-weight:600;display:none}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.3px;white-space:nowrap}
+  .p-sb{background:var(--sb-bg);color:var(--sb-fg)} .p-b{background:var(--b-bg);color:var(--b-fg)}
+  .p-c{background:var(--c-bg);color:var(--c-fg)} .p-k{background:var(--k-bg);color:var(--k-fg)}
+  .id{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px}
+  .id .k{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .id .v{font-weight:700}
+  .id .nama{grid-column:1/-1;font-size:24px;font-weight:900}
+  .hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+  .ring{position:relative;width:132px;height:132px}
+  .ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .val b{font-size:28px;font-weight:900}
+  .ring .val span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{background:var(--soft);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+  .stat .v{font-size:20px;font-weight:900;margin:2px 0 4px}
+  .tests{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .test h3{margin:0;font-size:15px;font-weight:800}
+  .test .sub{font-size:12px;color:var(--muted)}
+  .test .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .test .score{font-size:26px;font-weight:900;margin:8px 0 2px}
+  .test .score small{font-size:13px;color:var(--muted);font-weight:700}
+  .bars{margin-top:10px}
+  .bar{display:grid;grid-template-columns:38px 1fr 46px;gap:8px;align-items:center;font-size:12px;margin:5px 0}
+  .bar .tr{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;position:relative}
+  .bar .fl{height:100%;background:var(--ink);border-radius:6px}
+  .bar.weak .fl{background:var(--red)} .bar.weak span{color:var(--red);font-weight:800}
+  .bar .pc{text-align:right;font-weight:700}
+  .balls{margin-top:12px}
+  .balls .row{display:flex;gap:16px 0;flex-wrap:wrap;align-items:flex-end}
+  .grp{display:flex;flex-direction:column;gap:2px;margin-right:8px}
+  .grp .gl{font-size:10px;color:var(--muted);font-weight:700}
+  .grp .gb{display:flex;gap:3px}
+  .ball{width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;position:relative;border:1px solid #D0D0D0;color:var(--muted);background:#fff}
+  .ball.v1{background:#FBE3E6;border-color:#F2B8C0;color:var(--red-d)}
+  .ball.v3{background:#E58A98;border-color:#E58A98;color:#fff}
+  .ball.v5{background:var(--red);border-color:var(--red);color:#fff}
+  .ball .L{position:absolute;bottom:-11px;font-size:8px;color:var(--ink);font-weight:900}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:14px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:4px;border:1px solid #D0D0D0}
+  .peng{font-size:12px;color:var(--muted);margin-top:12px}
+  .note h4{margin:0 0 6px;font-size:13px;color:var(--red);letter-spacing:.5px}
+  .note p{margin:0;white-space:pre-line}
+  .note + .note{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .roles{display:flex;gap:10px;flex-wrap:wrap}
+  .role{flex:1;min-width:110px;text-align:center;padding:12px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;color:#9A9A9A}
+  .role.on{border-color:var(--red);color:var(--red);background:#FFF5F6}
+  .foot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .foot b{color:var(--red);font-style:italic}
+  .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+  .ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .ghost:hover{background:var(--soft)}
+  .hint a,.hak a{color:var(--red);font-weight:700}
+  .hak{margin-top:22px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+  #hasil{display:none}
+  .backbar{display:none;margin:14px 0 0}
+  body.coach .backbar{display:block}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tile{background:var(--soft);border-radius:10px;padding:10px 12px}
+  .tile .k{font-size:11px;color:var(--muted);font-weight:700}
+  .tile .v{font-size:22px;font-weight:900}
+  .dist{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .tavg .bar{grid-template-columns:120px 1fr 52px}
+  .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+  .filters input,.filters select{font:inherit;font-size:14px;font-weight:600;padding:9px 10px;border:1.5px solid #CFCFCF;border-radius:8px;width:100%;letter-spacing:0;background:#fff}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+  th{background:var(--ink);color:#fff;font-size:11px;letter-spacing:.3px;padding:8px 6px;text-align:center;cursor:pointer;white-space:nowrap;position:sticky;top:0}
+  th.on{background:var(--red)}
+  td{padding:8px 6px;border-top:1px solid var(--line);text-align:center;white-space:nowrap}
+  td.nm,th.nm{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
+  th.nm{background:var(--ink);z-index:2} th.nm.on{background:var(--red)}
+  tbody tr{cursor:pointer} tbody tr:hover td{background:#FFF5F6}
+  td.nm b{font-weight:800}
+  .cnt{font-size:12px;color:var(--muted);margin:8px 2px 0}
+  .warn{color:var(--k-fg);font-weight:800;font-size:11px}
+  @media (max-width:640px){
+    .tiles{grid-template-columns:1fr 1fr}
+    .filters{grid-template-columns:1fr 1fr}
+    .filters input{grid-column:1/-1}
+    .tavg .bar{grid-template-columns:100px 1fr 48px}
+
+    form{grid-template-columns:1fr 1fr}
+    form button{grid-column:1/-1}
+    .id{grid-template-columns:1fr 1fr}
+    .hero{grid-template-columns:1fr;justify-items:center}
+    .stats{width:100%}
+    .tests{grid-template-columns:1fr}
+    header .tag{display:none}
+    .wrap{padding:12px 12px 28px}
+    header{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;padding-bottom:10px}
+    header img{width:44px;height:44px;grid-row:span 2}
+    header .t1{font-size:15px;letter-spacing:1px}
+    header .t2{font-size:11.5px;letter-spacing:0}
+    h2{margin:20px 0 8px}
+    .card{padding:12px;border-radius:10px}
+    input{font-size:17px;padding:10px}
+    .id{gap:8px 12px}
+    .id .nama{font-size:21px}
+    .ring{width:116px;height:116px} .ring svg{width:116px;height:116px}
+    .ring .val b{font-size:24px}
+    .stats{grid-template-columns:1fr 1fr;gap:8px}
+    .stats .stat:nth-child(5),.stats .stat.wide{grid-column:1/-1}
+    .stat{padding:9px 10px}
+    .stat .v{font-size:18px}
+    .test .score{font-size:23px}
+    .bar{grid-template-columns:34px 1fr 44px;gap:6px}
+    .roles{gap:8px} .role{min-width:0;padding:10px 6px;font-size:14px}
+    .actions{justify-content:stretch} .actions button{flex:1}
+    .foot{flex-direction:column;gap:6px}
+  }
+  @media print{
+    #cari,.actions,.backbar,.filters,.hak a{display:none!important}
+    .tbl{overflow:visible} table{min-width:0}
+    .wrap{padding:0;max-width:none}
+    .card{break-inside:avoid}
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABwAHADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4&#43;Tl5ufo6erx8vP09fb3&#43;Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3&#43;Pn6/9oADAMBAAIRAxEAPwD7&#43;ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoqK5ubaztJLq7niggiUvJLKwVUUdSSeAK8N8Y/tSeDNEle08MWk/iK4XgzRt5NuD/vkEt&#43;C496xrYinQV6krHp5Zk2NzOfs8HSc31tsvVvRfNnefGtJn/Zv8etb313ZTR&#43;H76WO4tJTFKjJA7gqw5HK/kTSfBJZl/Zs8BPcX13ezSeH7GaS4u5TLK7PAjksx5PLY&#43;gFfJPxS/am8Y6p8MfEWl3Nv4f0yy1DTrmyKlHZ2EkTJtVmflvm7D8K8z8Mft9eOfBfgzQPC2l&#43;GdD1Oz0rTrex8y7SSJiIolQY2P8A7PU9fSssPjIYjWmnY7M34cxOUvlxkoxk1e17v8F/wPM97/aR/bYufhB8ULj4feEfCVtqep2KRvfXmpyOkKM6K6pGiYLfKwJYkDPAB616B&#43;zZ&#43;0rffHjQy9z8PNW02e2d4bzU7Zo5NNWQKGCh2cSBiCPl2tjIy2Oa/Nf4xfFvxB&#43;0J8XrTxFq2laLpF28EWnQx2zeVHtDMQ0ssh5OXPzMQAAOgFfor&#43;xN8KPEvwu&#43;AFx/wlck8F9rN818NNM8csVsgAjVlKEgtIFDEhiCNnQg5679DweV2vbQ&#43;lqKKKBBRRRQAUUUUAFUtY1fTtB0K71nVrqO1srSIzTTOeFUfz&#43;nc8Vdr5R/ao&#43;IEtzrdt8PdOmK29sq3eobT/rJDzHGfZR82PVl9K5cZiVhqTqP5ep7vDmSTznHwwkXZbyfaK3f6LzaPO/ix8Y9d&#43;JustZwGay8PxyYttOUnM3PDygfec9l6L0GTyev&#43;H/7Mms63YJrXjm&#43;k0CwK&#43;YLRADcsvXLlvliGPXJ9QK6b9mf4UWr2EfxI1&#43;1EsjMRpUMi5CAHBnx3YnIX0AJ7jHnn7V37YNtoS&#43;IvhR8PZF/tVYTaX&#43;rSR7413jbJFDz98Kxy54ByByM15GFwPt/9oxWreyP0PP&#43;KVld8oyJKnGndSn521Sv10au7tvRbXPj/wAe658OPE/xA8Z6sbvVI9H0&#43;NrLwxp0Eu6W7fdtWeaRlIWPAaVwACSyIuBlh5DR1r0DwH8N7jxII9V1Jzb6WG4A&#43;/PjqF9B23flXtVKlLDU7y0ij81weCx2eYzkp3nUlq23&#43;Lfb/hjpvhz&#43;zF8Uvil8J9S8feFdMjksrOfyYoJy0cl6ACXaDjDhCAD6k4GSCK0/BXxW/aR&#43;B9qdM8PapqcWlo5JsLiBb62U98Kwby&#43;nO0rX3H8A/jrawQ6X8O/E1tZ2NvGiWemXltGsMagDCQyKOF9Aw6nryc1N&#43;0v8KLVLGT4keH7YQyowGqwxDAkBOBPgdGBwG9QQexzxTxrnS9vQ1S3T3PpcNwvTw&#43;PWU5s3TnP4Jxd4y7XTWt9ls09Gtbr5y0r/AIKKfFbTbVE8SeAfDl6ccSxCezLe/LMPyFd1pn7Sf7TP7QPwx1pPgx8OtN0eewcLeavFqKSSqChYRQJMFHmHB&#43;b5sZHQkGu4/Zj8YW02sXPw51&#43;GC7tLlXutPW5jWQRyAZkjG4Hhh82PVW9a&#43;rbHTNO0u3aDTbC1s4mbcUt4ljUn1woHNdeExMcTSVRHz/EOSVclxssJUd0tU9rp7P8AR&#43;aZ5B&#43;zBqPxn1L4ICX432c1vriXkkds13EsVzLbBV2tMq8Bt28A4BIAJ9T7TRRXSeIFFHavENa8J/tNXPxa8Q6h4f8Ail4U03wpP5X9l2N5o5u5IAF&#43;cNgoQc5OS7ZyOFxQB7eelfn5rOkeKPid8VPE2saFomoaojag7TG0j3mGMuVTuP4U4&#43;lfSn/CI/tQ/wDRYfBH/hKv/wDH64z9k1ZLTV/GkGoSxfaI2t0lbGwM4aYMQCeBkHjtXk5lRVepSoydk7/gj9A4LzGWV4THZhSinOCglfa0pWf6Hd61411&#43;z&#43;Fdx4d8EfDHxraX0ViLOweexjRIcKEDZEhOQMkcdQK&#43;LvHH7NfxD8TaNdTRfDfVxq4jzDcmDDMV52sc856ZPrXtf7RnwR&#43;J3jb453PijwZpw1aGe1torWa&#43;1yKO2sGRl3YiyksPQsWiZixPbJFXZ/gv8Y7L4ofEzx/oWrWkWp34t4dOsZdTzZ6xbNbGK6idSxMLBwjxSHkMuDkMa2ngnOcZuo047WsebheJo4bDVcKsLGUamsnLmbva1730au2n0bPhr/hmL4/5/wCSS&#43;KP/AQ/419A&#43;E/hB8Wh4K02G7&#43;GviCznhgWF4ZLbBBT5c9ehxn8a7hPgB8Y4/BtjZSR2q3EXw2ufDz51mPH9oPfPKgzu/55svz9O2eK6Tw/&#43;y54n0TwXdarB420&#43;31yTwnd6Z/YWiq9rFe3U1o0YN3M9xIJCrtneqoMgNx0rTGYOGKioydrHJw5xJiMhrTq0IqXMrNO/e99LHnn/CoPil/0IWuj3EPP86&#43;pNE8beILv4WW/h3xv8MfGt3fSWRs794LGN0mypQtkyA5K4J46k18&#43;eEfgN8SNI&#43;EPiTw7J4EgtfEWoeGZNMj1j&#43;2LTDTkoSMo&#43;87yv3m6Y967P4R/APx98Ofjr4L8R3V/pI0WPRJYdXj0WZ7X/SjEAq3SSTyC5&#43;bOHTb8wBwB158NlscO24TevoevnXGtXOIwjisPH3HdNOSa&#43;d/6sjyrQ7fXPhv8ZtBn1jTrzTri1vYJvKul2O0LPsyRk9V3frX6GDpXxb&#43;0sHuP2iLWO02SSvY2ixjPBYyOADj3xXsH9pftcjgeFvhD/wCDa/8A/jVZZVD2U6tJbJnfx9iXjsNgMdNJTqQd7fJr82e5UV4Zo&#43;p/tWv8W/DkHiXw18PIfCTtL/a0&#43;kXk00iLt&#43;THm7WDbsYCqwPOSK9z7V7J&#43;bBRRRQAHpX5&#43;/Gnw5N4X&#43;OPiCxVGihubg31uegKS/Px7Biw/Cv0Crxb9oj4Xy&#43;N/B8WvaNBv1rSVYhFGTcQHl045JH3gP8AeHevMzXDOvRvHdan3HAGd08rzJKu7QqLlb7O90/v0&#43;dzmPA/wU&#43;FPxB&#43;E1n4g0uLUba8urYxyML&#43;R/s1yBtYFScHDc4PUY9a&#43;ZPEWg6x4U8T3nh/XIJLe&#43;tH2SKScMOzqe6sOQfQ19H/AAku7LwPpK3ngnWp/FWm7iniCAK0KrLwI3tRIq5k6qI8kyKAflbap9V8W&#43;BvAHxq8KwXrTrK6ArbapZkLNAe6MCOx6xuMg9ga4J4GOJoxdNJTXbZ/d/XQ&#43;uw/FFfJMxqxxcp1MNJ6OV&#43;aG9k09Vp0dm1aS6o/ML4y6hNb&#43;B7a1Rmxc3QDHceiqW/nj8q5X4LWslx4qvtQd3K21tsBLH7ztj&#43;QNes/ti/DO7&#43;Fb&#43;G9IutatNSTUJLi4gaKNo5FSMIvzqcgZL9iehq1&#43;x18GdY&#43;KOk&#43;I7q21Sz03T7S6t4pppY2kkYsjnCKMA4GOpHWtqeGrQwLpKPvP8Az/yPMxed5dieKqeOnV/cQSadn0i2la1/i8tzoPDug6z4q8T2fh/Q4JLi&#43;u32RqCcKO7seyqOSfSvpvxx8E/hV8PvhNeeINVi1G5vLW2CIxv5EFzckbVAUHAy3OB0GfSvSPCngf4ffBLwlc6gbmO3yoF3q1&#43;wMsvoowOBnoijk&#43;pry7xm8XxnS5n1vWJ/Dmk2vmrpFpLtUiWM4mmulOMSIMHychljYuNxyKxp4GOHpNTSlUey7f1/wD08XxTWzjHQnhpSpYSm/ekrpz8rLXbp0V5Pojxb4L&#43;HJfFPxx8P2JQyw29wL24J5Ajh&#43;fn2LBR&#43;NfoFXiv7O/wuk8EeEp9f1iILrGqgHaVIMFuDlE55Bb7xH&#43;6DyK9qrvyrDOhR97d6nyPH&#43;d080zK1F3hTXKn3e7f36fK4UUUV6Z8OFFFFABRRRQB478Q/hLdXTrqnhCOOW3F6NRvvDTy/Z4NQlHJKyAZjLEIXX7r7Rnaea8&#43;07XY9L1CGXVvFOsaJ4ukvFufEF1eQCzlaBIJJHWKFsxSxKRHGrbWYnnOCK&#43;o6zNb8O6D4ksPsWv6PY6nb9o7uFZAPcZHB9xXDVwacuem7P8P&#43;B/Xdn1OB4klCksPi480e6tzW87pqS8na9ldtRil8RftA/APxP8Y/HceseIfiFbwajplmdMhtY9OZoWkSKW8bcyvtizEUJc8FmAAAGah&#43;B/wJ8efBrxhqV94e&#43;K90i&#43;XdB9Jt9NLQak0MMLqWR3OeLoEMAWGwgZzivrOL4KeBLRdQj0y21HToNRt2try2tr&#43;Xyp0ZduGRmIyB0PUdsVBb/AzwIj2rX41vVPssXkW63&#43;rXEixR8fIoDgBeBx0OKXJibcq/P9bXNPrWSuXtGnf/AALe38vPypX6a6dei8Btdcb4i6bpI16Y&#43;KL&#43;5tp7XVbJA8mpWs7yEI9rAAIokQCN9/y5w6s3OK9v8FfDC&#43;kMGqePDDeSQTpc2tlLHG8vmRp5cU15KgxPOqfKCBtX/aOGr0fRfD2heHbD7FoOkWWm2/eO1hWMH3OByfc1pUUMDye9Ud3/AF94ZtxQ8QnSwUPZ09bd0m72VklFdNNbJK&#43;gUUUV3nyQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/2Q==" alt="Logo SNIPER Petanque Club">
+    <div>
+      <div class="t1">SNIPER PETANQUE CLUB</div>
+      <div class="t2">Rapor Online Ujian Keterampilan Teknik</div>
+    </div>
+    <div class="tag">BUILT BY PASSION<br>FOR CHAMPIONS</div>
+      </header>
+
+  <section id="cari">
+    <form id="f" autocomplete="off">
+      <div><label for="no">NO URUT</label><input id="no" inputmode="numeric" maxlength="4" placeholder="contoh: 12"></div>
+      <div><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="4 digit"></div>
+      <button id="btn" type="submit">LIHAT RAPOR</button>
+    </form>
+        <div class="hint">No urut dan PIN diberikan oleh pelatih. Rapor hanya dapat dibuka oleh atlet yang bersangkutan. Jangan bagikan PIN. Setelah 5 kali salah, rapor terkunci 15 menit.<br>Lupa No urut atau PIN? <a href="https://wa.me/6285942944108?text=Halo%20SNIPER%2C%20saya%20perlu%20bantuan%20No%20urut%20atau%20PIN%20Rapor%20Atlet" target="_blank" rel="noopener">Hubungi SNIPER lewat WhatsApp</a>.</div>
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <section id="pelatih" style="display:none">
+    <h2>Dashboard Pelatih</h2>
+    <div class="tiles" id="tiles"></div>
+    <h2>Rata-rata tim per tes</h2>
+    <div class="card tavg" id="tavg"></div>
+    <h2>Daftar atlet</h2>
+    <div class="filters">
+      <input id="fq" placeholder="Cari nama atau No">
+      <select id="fper"></select>
+      <select id="flp"><option value="">L/P: semua</option><option value="L">Putra</option><option value="P">Putri</option></select>
+      <select id="fpred"><option value="">Predikat: semua</option><option>Sangat Baik</option><option>Baik</option><option>Cukup</option><option>Kurang</option></select>
+    </div>
+    <div class="tbl"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div class="cnt" id="cnt"></div>
+    <div class="actions">
+      <button class="ghost" type="button" onclick="window.print()">CETAK DAFTAR</button>
+      <button class="ghost" type="button" onclick="keluar()">KELUAR</button>
+    </div>
+    <div class="foot"><span>Ketuk nama atlet untuk membuka rapor lengkap. Data hanya untuk pelatih; jangan dibagikan.</span><span><b>Built by Passion for Champions</b></span></div>
+  </section>
+
+  <section id="hasil">
+    <div class="backbar"><button class="ghost" type="button" onclick="kembaliDaftar()">&#8592; KEMBALI KE DAFTAR</button></div>
+    <h2>Identitas</h2>
+    <div class="card id" id="ident"></div>
+
+    <h2>Nilai Akhir</h2>
+    <div class="card hero">
+      <div class="ring" id="ring"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <h2>Hasil per Tes</h2>
+    <div class="tests" id="tests"></div>
+    <div class="legend">
+      <span><i></i>0</span><span><i style="background:#FBE3E6;border-color:#F2B8C0"></i>1</span>
+      <span><i style="background:#E58A98;border-color:#E58A98"></i>3</span><span><i style="background:#C8102E;border-color:#C8102E"></i>5</span>
+      <span><b style="color:#1A1A1A">L</b> = landing di luar lingkaran kuning (Lane 1)</span>
+      <span>Bar merah = jarak terlemah</span>
+    </div>
+
+    <h2>Catatan Pelatih</h2>
+    <div class="card" id="notes"></div>
+
+    <h2>Rekomendasi Peran</h2>
+    <div class="roles" id="roles"></div>
+
+    <div class="actions">
+      <button class="ghost" type="button" onclick="window.print()">CETAK</button>
+      <button class="ghost" type="button" id="btnBack2" style="display:none" onclick="kembaliDaftar()">DAFTAR ATLET</button>
+      <button class="ghost" type="button" onclick="keluar()">CARI LAGI</button>
+    </div>
+    <div class="foot">
+      <span id="ketPred"></span>
+      <span><b>Built by Passion for Champions</b></span>
+    </div>
+  </section>
+  <div class="hak"><a href="../">Ke website SNIPER</a><span>© Gede Wirabuana Putra dan SNIPER Petanque Club</span></div>
+</div>
+
+<script>
+// Layanan data: fungsi doPost di Apps Script rapor. PIN diperiksa di sana, bukan di halaman ini.
+var API = "https://script.google.com/macros/s/AKfycbya-77a4Swxr32HuP9TdKTG4W0PhsnjY7nNiL5am-qEEWCr7gCemGJp-xzZk_gSt-FgSA/exec";
+var TES = [
+  {k:'L1', n:'Shooting Paving', s:'Lane 1 · Paving block', max:120, mb:5},
+  {k:'L2', n:'Pointing Paving', s:'Lane 2 · Paving block', max:72, mb:3},
+  {k:'L4', n:'Pointing Tanah',  s:'Lane 4 · Tanah lembut', max:72, mb:3},
+  {k:'L5', n:'Shooting Krikil', s:'Lane 5 · Tanah krikil', max:120, mb:5}
+];
+var BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pct(x){return (x===''||x==null)?'-':(Math.round(Number(x)*1000)/10).toFixed(1).replace('.',',')+'%';}
+function cls(p){return {'Sangat Baik':'p-sb','Baik':'p-b','Cukup':'p-c','Kurang':'p-k'}[p]||'';}
+function badge(p){return p?'<span class="badge '+cls(p)+'">'+esc(p)+'</span>':'';}
+function tgl(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||''));return m?(+m[3])+' '+BULAN[+m[2]-1]+' '+m[1]:esc(s);}
+
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  var no=document.getElementById('no').value.trim(), pin=document.getElementById('pin').value.trim();
+  var msg=document.getElementById('msg'); msg.style.display='none';
+  if(!/^\d{1,4}$/.test(no)||!/^\d{4,8}$/.test(pin)){msg.textContent='Isi No urut (angka) dan PIN 4 digit.';msg.style.display='block';return;}
+  var btn=document.getElementById('btn'); btn.disabled=true; btn.textContent='MEMUAT...';
+  fetch(API,{method:'POST',body:JSON.stringify({no:no,pin:pin})}).then(function(x){return x.json();}).then(function(r){
+      if(!r||!r.ok){msg.textContent=(r&&r.pesan)||'Terjadi kesalahan.';msg.style.display='block';return;}
+      if(r.role==='pelatih'){dashboard(r.rows,r.ambang);return;}
+      hapusPelatih(); tampil(r.data,r.ambang);})
+    .catch(function(){msg.textContent='Rapor belum bisa dimuat. Periksa internet, lalu coba lagi.';msg.style.display='block';})
+    .then(function(){document.getElementById('pin').value='';btn.disabled=false;btn.textContent='LIHAT RAPOR';});
+});
+
+function hapusPelatih(){
+  MODE=''; ROWS=[]; AMB=null; SCROLLY=0; document.body.classList.remove('coach');
+  ['tiles','tavg','thead','tbody','cnt','fper'].forEach(function(id){var el=document.getElementById(id); if(el) el.innerHTML='';});
+  document.getElementById('tbody').onclick=null;
+  document.getElementById('fq').value='';
+  document.getElementById('btnBack2').style.display='none';
+}
+function keluar(){
+  hapusPelatih();
+  document.getElementById('pelatih').style.display='none';
+  document.getElementById('hasil').style.display='none';
+  document.getElementById('cari').style.display='block';
+  document.body.classList.remove('res');
+  document.getElementById('pin').value='';
+  window.scrollTo(0,0);
+}
+
+function ring(v,pred){
+  var p=Math.max(0,Math.min(1,Number(v)||0)), R=56, C=2*Math.PI*R;
+  var col={'Sangat Baik':'#1E6B2E','Baik':'#1F4E79','Cukup':'#B07D00','Kurang':'#C8102E'}[pred]||'#C8102E';
+  return '<svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="'+R+'" fill="none" stroke="#EFEFEF" stroke-width="12"/>'+
+    '<circle cx="66" cy="66" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(C*p)+' '+C+'" transform="rotate(-90 66 66)"/></svg>'+
+    '<div class="val"><b>'+pct(v)+'</b><span>NILAI AKHIR</span></div>';
+}
+
+function bolaHTML(t,d){
+  var v=String(d['bola_'+t.k]||'').split(','), L=t.k==='L1'?String(d.landing_L1||''):'';
+  var groups=[['P1 · 6 m',0,4],['7 m',4,8],['8 m',8,12],['9 m',12,16],['P2 · 7 m',16,20],['8 m',20,24]];
+  return '<div class="balls"><div class="row">'+groups.map(function(g){
+    var b='';
+    for(var i=g[1];i<g[2];i++){var x=v[i]; var c=(x==='1'?'v1':x==='3'?'v3':x==='5'?'v5':'');
+      b+='<div class="ball '+c+'" title="Bola '+(i+1)+': '+esc(x)+'">'+esc(x==='-'?'·':x)+(L.charAt(i)==='L'?'<span class="L">L</span>':'')+'</div>';}
+    return '<div class="grp"><div class="gl">'+g[0]+'</div><div class="gb">'+b+'</div></div>';
+  }).join('')+'</div></div>';
+}
+
+function tampil(d,amb){
+  document.getElementById('btnBack2').style.display = (MODE==='pelatih') ? '' : 'none';
+  document.getElementById('ident').innerHTML=
+    '<div class="nama">'+esc(d.nama)+'</div>'+
+    [['No urut',d.no],['L/P',d.lp==='L'?'Putra':(d.lp==='P'?'Putri':'-')],['Tanggal ujian',tgl(d.tanggal)],
+     ['Periode',d.periode],['Ujian ke-',d.ujian_ke],['Status data',d.status_validasi==='VALID'?'Tervalidasi':'Sedang diperiksa']]
+     .map(function(x){return '<div><div class="k">'+x[0]+'</div><div class="v">'+esc(x[1])+'</div></div>';}).join('');
+  document.getElementById('ring').innerHTML=ring(d.nilai_akhir,d.nilai_akhir_predikat);
+  var rk=d.peringkat_periode?(d.peringkat_periode+' <small style="font-size:13px;color:#5C5C5C">dari '+d.jumlah_atlet_periode+'</small>'):'-';
+  document.getElementById('stats').innerHTML=
+    '<div class="stat"><div class="k">Predikat</div><div class="v" style="font-size:16px;margin-top:6px">'+badge(d.nilai_akhir_predikat)+'</div></div>'+
+    '<div class="stat"><div class="k">Peringkat '+esc(d.periode)+'</div><div class="v">'+rk+'</div></div>'+
+    '<div class="stat"><div class="k">Indeks Pointing</div><div class="v">'+pct(d.indeks_pointing)+'</div>'+badge(d.indeks_pointing_predikat)+'</div>'+
+    '<div class="stat"><div class="k">Indeks Shooting</div><div class="v">'+pct(d.indeks_shooting)+'</div>'+badge(d.indeks_shooting_predikat)+'</div>'+
+    '<div class="stat"><div class="k">Bola landing di luar (L1)</div><div class="v">'+esc(d.landing_luar_L1)+'</div></div>'+
+    '<div class="stat wide"><div class="k">Rumus</div><div style="font-size:11px;color:#5C5C5C;margin-top:4px">Nilai Akhir = rata-rata 4 tes. Indeks Pointing = L2 + L4; Indeks Shooting = L1 + L5.</div></div>';
+  document.getElementById('tests').innerHTML=TES.map(function(t){
+    var dist=['6m','7m','8m','9m'], w=String(d[t.k+'_terlemah']||'').replace(' ','');
+    var bars=dist.map(function(m){var v=Number(d[t.k+'_'+m])||0;
+      return '<div class="bar'+(m===w?' weak':'')+'"><span>'+m.replace('m',' m')+'</span><div class="tr"><div class="fl" style="width:'+Math.min(100,v*100)+'%"></div></div><div class="pc">'+pct(v)+'</div></div>';}).join('');
+    return '<div class="card test"><div class="top"><div><h3>'+t.n+'</h3><div class="sub">'+t.s+'</div></div>'+badge(d[t.k+'_predikat'])+'</div>'+
+      '<div class="score">'+pct(d[t.k+'_persen'])+' <small>· skor '+esc(d[t.k+'_skor'])+' dari '+t.max+'</small></div>'+
+      '<div class="bars">'+bars+'</div>'+bolaHTML(t,d)+
+      '<div class="peng" style="margin-top:16px">Penguji: '+esc(d['penguji_'+t.k]||'-')+'</div></div>';
+  }).join('');
+  var notes=[['Kekuatan',d.kekuatan],['Area pengembangan',d.area_pengembangan],['Rekomendasi latihan',d.rekomendasi_latihan]];
+  document.getElementById('notes').innerHTML=notes.map(function(x){return '<div class="note"><h4>'+x[0]+'</h4><p>'+(esc(x[1])||'<i style="color:#9A9A9A">Belum diisi pelatih.</i>')+'</p></div>';}).join('');
+  document.getElementById('roles').innerHTML=['Pointer','Milieu','Shooter'].map(function(r){return '<div class="role'+(d.rekomendasi_peran===r?' on':'')+'">'+(d.rekomendasi_peran===r?'✓ ':'')+r+'</div>';}).join('');
+  var a=amb||{sangatBaik:.4,baik:.3,cukup:.2};
+  document.getElementById('ketPred').textContent='Predikat: Sangat Baik ≥ '+a.sangatBaik*100+'% · Baik ≥ '+a.baik*100+'% · Cukup ≥ '+a.cukup*100+'% · Kurang < '+a.cukup*100+'%. Ujian bersifat pembinaan.';
+  document.getElementById('cari').style.display='none';
+  document.getElementById('hasil').style.display='block';
+  document.body.classList.add('res');
+  window.scrollTo(0,0);
+}
+
+
+var MODE='', ROWS=[], AMB=null, SORTK='nilai_akhir', SORTD=-1, SCROLLY=0;
+var KOLOM=[['peringkat_periode','#',1],['no','No',1],['nama','Nama',1],['lp','L/P',1],['L1_persen','S. Paving',-1],['L2_persen','P. Paving',-1],
+  ['L4_persen','P. Tanah',-1],['L5_persen','S. Krikil',-1],['indeks_pointing','Idx P',-1],['indeks_shooting','Idx S',-1],['nilai_akhir','Nilai Akhir',-1],['nilai_akhir_predikat','Predikat',1],['rekomendasi_peran','Peran',1]];
+function dashboard(rows,amb){
+  MODE='pelatih'; ROWS=rows||[]; AMB=amb; document.body.classList.add('coach');
+  var per=[]; ROWS.forEach(function(r){if(r.periode&&per.indexOf(r.periode)<0)per.push(r.periode);});
+  var sel=document.getElementById('fper');
+  sel.innerHTML='<option value="">Periode: semua</option>'+per.map(function(p){return '<option>'+esc(p)+'</option>';}).join('');
+  if(per.length) sel.value=per[per.length-1];
+  document.getElementById('fq').oninput=gambarDaftar;
+  ['fper','flp','fpred'].forEach(function(id){document.getElementById(id).onchange=gambarDaftar;});
+  document.getElementById('tbody').onclick=function(e){
+    var tr=e.target.closest('tr'); if(!tr) return;
+    var no=tr.getAttribute('data-no'); var d=ROWS.filter(function(r){return String(r.no)===no;})[0]; if(!d) return;
+    SCROLLY=window.pageYOffset; document.getElementById('pelatih').style.display='none';
+    tampil(d,AMB);};
+  document.getElementById('cari').style.display='none';
+  document.getElementById('hasil').style.display='none';
+  document.getElementById('pelatih').style.display='block';
+  document.body.classList.add('res');
+  gambarDaftar(); window.scrollTo(0,0);
+}
+function terfilter(){
+  var q=document.getElementById('fq').value.trim().toLowerCase(), p=document.getElementById('fper').value,
+      lp=document.getElementById('flp').value, pr=document.getElementById('fpred').value;
+  return ROWS.filter(function(r){
+    return (!p||r.periode===p)&&(!lp||r.lp===lp)&&(!pr||r.nilai_akhir_predikat===pr)&&
+      (!q||String(r.nama).toLowerCase().indexOf(q)>=0||String(r.no)===q);});
+}
+function gambarDaftar(){
+  var rows=terfilter(), n=rows.length;
+  var avg=function(k){var v=rows.map(function(r){return Number(r[k]);}).filter(function(x){return !isNaN(x)&&x!==0||x===0;});return v.length?v.reduce(function(a,b){return a+b;},0)/v.length:0;};
+  var cnt={'Sangat Baik':0,'Baik':0,'Cukup':0,'Kurang':0}; rows.forEach(function(r){if(cnt[r.nilai_akhir_predikat]!=null)cnt[r.nilai_akhir_predikat]++;});
+  var periksa=rows.filter(function(r){return r.status_validasi!=='VALID';}).length;
+  document.getElementById('tiles').innerHTML=
+    '<div class="tile"><div class="k">Atlet</div><div class="v">'+n+'</div><div class="k">'+rows.filter(function(r){return r.lp==='L';}).length+' putra · '+rows.filter(function(r){return r.lp==='P';}).length+' putri</div></div>'+
+    '<div class="tile"><div class="k">Rata-rata nilai akhir</div><div class="v">'+pct(avg('nilai_akhir'))+'</div></div>'+
+    '<div class="tile"><div class="k">Sebaran predikat</div><div class="dist">'+Object.keys(cnt).map(function(k){return '<span class="badge '+cls(k)+'">'+cnt[k]+' '+k+'</span>';}).join('')+'</div></div>'+
+    '<div class="tile"><div class="k">Status data</div><div class="v">'+(n-periksa)+' <small style="font-size:12px;color:#5C5C5C">valid</small></div>'+(periksa?'<div class="warn">'+periksa+' perlu diperiksa</div>':'')+'</div>';
+  document.getElementById('tavg').innerHTML='<div class="bars" style="margin:0">'+TES.map(function(t){var v=avg(t.k+'_persen');
+    return '<div class="bar"><span style="font-weight:700">'+t.n+'</span><div class="tr"><div class="fl" style="width:'+Math.min(100,v*100)+'%;background:'+(v<0.2?'#C8102E':'#1A1A1A')+'"></div></div><div class="pc">'+pct(v)+'</div></div>';}).join('')+'</div>';
+  rows.sort(function(a,b){var x=a[SORTK],y=b[SORTK]; var nx=Number(x),ny=Number(y);
+    if(x===''||x==null)return 1; if(y===''||y==null)return -1;
+    var c=(!isNaN(nx)&&!isNaN(ny))?(nx-ny):String(x).localeCompare(String(y),'id'); return c*SORTD||Number(a.no)-Number(b.no);});
+  document.getElementById('thead').innerHTML=KOLOM.map(function(k){return '<th class="'+(k[0]==='nama'?'nm ':'')+(k[0]===SORTK?'on':'')+'" data-k="'+k[0]+'">'+k[1]+(k[0]===SORTK?(SORTD>0?' ▲':' ▼'):'')+'</th>';}).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#thead th'),function(th){th.onclick=function(){var k=th.getAttribute('data-k');
+    if(SORTK===k)SORTD=-SORTD; else {SORTK=k; SORTD=(KOLOM.filter(function(c){return c[0]===k;})[0][2]);} gambarDaftar();};});
+  document.getElementById('tbody').innerHTML=rows.map(function(r){
+    var c=function(k){return '<td>'+pct(r[k])+'</td>';};
+    return '<tr data-no="'+esc(r.no)+'"><td>'+esc(r.peringkat_periode||'-')+'</td><td>'+esc(r.no)+'</td><td class="nm"><b>'+esc(r.nama)+'</b>'+(r.status_validasi!=='VALID'?' <span class="warn">periksa</span>':'')+'</td><td>'+esc(r.lp||'-')+'</td>'+
+      c('L1_persen')+c('L2_persen')+c('L4_persen')+c('L5_persen')+c('indeks_pointing')+c('indeks_shooting')+
+      '<td><b>'+pct(r.nilai_akhir)+'</b></td><td>'+badge(r.nilai_akhir_predikat)+'</td><td>'+esc(r.rekomendasi_peran||'-')+'</td></tr>';}).join('');
+  document.getElementById('cnt').textContent=n+' atlet ditampilkan. Ketuk judul kolom untuk mengurutkan.';
+}
+function kembaliDaftar(){
+  if(MODE!=='pelatih'){ keluar(); return; }
+  document.getElementById('hasil').style.display='none';
+  document.getElementById('pelatih').style.display='block';
+  window.scrollTo(0,SCROLLY);
+}
+
+</script>
+</body>
+</html>

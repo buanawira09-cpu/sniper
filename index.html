@@ -731,13 +731,7 @@ footer{background:#3D2459;color:#fff;padding:36px 48px 24px;font-family:var(--fc
 @media(max-width:600px){
   [style*="grid-template-columns:repeat(4,1fr)"]{grid-template-columns:1fr!important}
 }
-/* ══ PORTAL KOMPETISI ══ */
-.portal-seg-tabs{display:flex;gap:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:28px}
-.portal-seg-tab{flex:1;padding:10px 16px;font-family:var(--fc);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center;cursor:pointer;border:none;background:var(--bg);color:var(--gray);transition:background .2s,color .2s}
-.portal-seg-tab.active{background:var(--red);color:#fff}
-.portal-seg-tab:not(.active):hover{background:var(--red-lt);color:var(--dark)}
-.portal-seg-content{display:none}
-.portal-seg-content.active{display:block}
+/* ══ REKAP MEDALI ══ */
 .lb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px}
 .lb-title{font-family:var(--fc);font-size:11px;font-weight:700;letter-spacing:2px;color:var(--dark);text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .lb-badge{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--purple-bg);color:var(--purple-dk);border:1px solid var(--purple);letter-spacing:1px;text-transform:uppercase;font-family:var(--fc)}
@@ -760,23 +754,8 @@ footer{background:#3D2459;color:#fff;padding:36px 48px 24px;font-family:var(--fc
 .lb-medal-gold{background:#FFF8E1;color:#B8860B;border:1px solid #FFD700}
 .lb-medal-silver{background:#F5F5F5;color:#666;border:1px solid #C0C0C0}
 .lb-medal-bronze{background:#FFF3E0;color:#8B4513;border:1px solid #CD7F32}
-.portal-card{border:1px solid var(--border-lt);border-radius:8px;overflow:hidden}
-.portal-card-hero{background:#3D2459;padding:28px 32px;display:flex;align-items:center;gap:20px}
-.portal-card-hero-icon{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:26px}
-.portal-card-hero-text h3{color:#fff;font-family:var(--fd);font-size:18px;letter-spacing:2px;margin:0 0 4px;text-transform:uppercase}
-.portal-card-hero-text p{color:rgba(255,255,255,0.65);font-family:var(--fc);font-size:12px;margin:0;letter-spacing:1px}
-.portal-card-body{padding:24px 32px;background:var(--white)}
-.portal-features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
-.portal-feat{padding:14px;background:var(--bg);border-radius:6px;display:flex;align-items:flex-start;gap:10px}
-.portal-feat-icon{width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
-.portal-feat-label{font-family:var(--fc);font-size:11px;font-weight:700;letter-spacing:1px;color:var(--dark);text-transform:uppercase;margin:0 0 2px}
-.portal-feat-sub{font-family:var(--fc);font-size:11px;color:var(--gray-lt);margin:0}
-.portal-enter-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:var(--red);color:#fff;border:none;border-radius:4px;font-family:var(--fc);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .2s}
-.portal-enter-btn:hover{background:#c41f1f}
 @media(max-width:900px){
-  .portal-features{grid-template-columns:1fr}
   .lb-medals{flex-wrap:wrap}
-  .portal-card-hero{flex-direction:column;text-align:center}
 }
 
 /* ══ PENYEMPURNAAN DES 2026 ══ */
@@ -808,6 +787,12 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
 .lb-name{font-size:15px}.lb-cat{font-size:13px;letter-spacing:0;text-transform:none;font-weight:400}
 .lb-table .lb-poin{font-size:22px}.lb-no{color:var(--gray)}
 .lb-note{font-size:12px;color:var(--gray);margin-top:10px}
+.lb-ringkas tbody tr:nth-child(n+6){display:none}
+.sub-ttl{font-family:var(--fd);font-size:30px;letter-spacing:1.5px;color:var(--black);line-height:1;padding:28px 0 16px}
+.sub-ttl .r{color:var(--red)}.sub-ttl .p{color:var(--purple-dk)}
+.more-btn{min-height:44px;margin-top:14px;padding:0 20px;background:none;border:1.5px solid var(--red);border-radius:22px;color:var(--red-dk);font-family:var(--fc);font-size:14px;font-weight:700;letter-spacing:.5px;cursor:pointer}
+.more-btn:hover{background:var(--red-lt)}
+.mob-icon img{width:26px;height:26px;margin:-4px 0;border-radius:50%;display:block}
 @media(max-width:900px){
   .fab-join{display:none}
   .sidebar{padding-bottom:70px}
@@ -874,7 +859,6 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
     <div class="nav-lbl">Sistem SNIPER</div>
     <a class="nav-item" href="#rapor"><div class="nav-dot"></div>Rapor Atlet</a>
     <a class="nav-item" href="#spect"><div class="nav-dot"></div>SPECT Bagan Live</a>
-    <a class="nav-item" href="#kompetisi"><div class="nav-dot"></div>Portal Kompetisi</a>
   </div>
   <div class="sb-foot">
     <div class="sb-stat"><span class="sb-lbl">Anggota</span><span class="sb-val">160+</span></div>
@@ -1177,17 +1161,25 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
 
   </div>
     <div class="stripe"></div>
+    <div style="padding:0 48px 8px" id="seg-rekap">
+        <div class="sub-ttl">REKAP <span class="r">MEDALI</span> 2026</div>
+        <div class="lb-sum" id="lb-sum"></div>
+        <p class="lb-note" style="margin:-8px 0 24px">Medali yang diraih atlet SNIPER di semua kejuaraan. Medali beregu dihitung satu bila ada atlet SNIPER di dalam tim.</p>
+        <div class="lb-box">
+          <table class="lb-table lb-ringkas" id="lb-table">
+            <thead><tr><th style="width:44px">No</th><th>Kejuaraan</th><th class="n">Emas</th><th class="n">Perak</th><th class="n">Perunggu</th><th class="n">Total</th></tr></thead>
+            <tbody id="lb-tbody"><tr><td colspan="6">Memuat data medali…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="lb-note" id="lb-note"></p>
+        <button class="more-btn" id="lb-more" onclick="toggleMedali()" aria-expanded="false" aria-controls="lb-table" hidden></button>
+    </div>
     <div style="padding:0 48px 52px">
+      <div class="sub-ttl">TONGGAK <span class="p">PRESTASI</span></div>
       <ul class="ach-list" id="ach-list-visible">
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">📜</div><div><div class="ach-ttl">Hak Cipta SPECT, Sistem Manajemen Event Petanque</div><div class="ach-det">Tercatat di DJKI: EC002026287981, 20 Desember 2026.</div></div></li>
-        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">2 Emas, 1 Perak · FOPI Denpasar Cup III Khusus Pemula</div><div class="ach-det">Denpasar, 12–13 Desember 2026.</div></div></li>
-        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥉</div><div><div class="ach-ttl">Perunggu Double Open Umum · Gianyar Petanque Series II</div><div class="ach-det">Tampaksiring, 13–15 November 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">📜</div><div><div class="ach-ttl">Hak Cipta Sistem Uji Kompetensi dan Rapor Atlet</div><div class="ach-det">Tercatat di DJKI: EC002026225513, 10 November 2026.</div></div></li>
-        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">2 Emas, 3 Perunggu · Kejuaraan Rektor Undiksha Cup</div><div class="ach-det">Tingkat nasional: emas Double Pelajar dan Double Open. Buleleng, 23–25 Oktober 2026.</div></div></li>
-        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">1 Emas, 1 Perak · Jimbarwana Petanque Competition ke-9</div><div class="ach-det">Emas Triple Open dan perak Single Open. Negara, Jembrana, 1–2 Agustus 2026.</div></div></li>
-        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">1 Emas, 2 Perunggu Double Open · Bangli Volcano Petanque Tournament II</div><div class="ach-det">Hampir memenuhi seluruh podium Double Open se-Bali.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🏆</div><div><div class="ach-ttl">Juara Umum 1 dan 2 · Advaita Cup IX</div><div class="ach-det">Kejuaraan pelajar se-Bali: 6 emas, 1 perak, 1 perunggu. Tabanan, Juni 2026.</div></div></li>
-        <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">4 Emas, 4 Perak, 7 Perunggu · Porjar Provinsi Bali 2026</div><div class="ach-det">Raihan atlet SNIPER tingkat SD, SMP, dan SMA. Juni 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🥇</div><div><div class="ach-ttl">Juara Umum Porjar Kota Denpasar 2026</div><div class="ach-det">Dominasi penuh SD, SMP, dan SMA — raihan medali terbanyak antar club di Kota Denpasar.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🏆</div><div><div class="ach-ttl">Juara Umum I Walikota Cup XVI</div><div class="ach-det">Triple Open SD, SMP, serta SMA/K dan Dewasa: 2 emas, 2 perak, 2 perunggu. Denpasar, 14–15 Maret 2026.</div></div></li>
         <li class="ach-item"><div class="ach-yr">2026</div><div class="ach-med">🏆</div><div><div class="ach-ttl">Juara Umum I SMPC 2026</div><div class="ach-det">Sapta Marga Petanque Competition I antarklub se-Kota Denpasar: 1 emas, 2 perunggu. 24–25 Januari 2026.</div></div></li>
@@ -1206,7 +1198,6 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
         </ul>
       </div>
       <div style="margin-top:16px">
-        <a href="#kompetisi" style="display:inline-block;margin:0 14px 10px 0;font-family:var(--fc);font-size:13px;font-weight:700;color:var(--red)">Lihat rekap medali semua kejuaraan 2026 →</a>
         <button id="ach-toggle-btn" onclick="toggleAchList()"
           style="display:inline-flex;align-items:center;gap:8px;background:transparent;
                  border:1.5px solid var(--border);color:var(--gray);
@@ -1553,68 +1544,6 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
   </div>
   <!-- END SPECT -->
 
-  <!-- ══════ PORTAL KOMPETISI ══════ -->
-  <div class="page" id="page-kompetisi">
-    <div class="sec"><div class="s-eye">Kompetisi</div><div class="s-title">PORTAL <span class="p">KOMPETISI</span></div><p class="s-desc">Rekap medali SNIPER di setiap kejuaraan dan akses ke portal manajemen pertandingan.</p></div>
-    <div class="stripe"></div>
-
-    <div style="padding:0 48px 48px">
-      <!-- Tab Segmen -->
-      <div class="portal-seg-tabs">
-        <button class="portal-seg-tab active" onclick="switchPortalSeg('rekap',this)">🏆 Rekap Medali</button>
-        <button class="portal-seg-tab" onclick="switchPortalSeg('portal',this)">🎯 Masuk Portal</button>
-      </div>
-
-      <!-- SEGMEN 1: REKAP JUARA -->
-      <div class="portal-seg-content active" id="seg-rekap">
-        <div class="lb-head">
-          <div class="lb-title">Peringkat Perolehan Medali <span class="lb-badge">2026</span></div>
-        </div>
-        <div class="lb-sum" id="lb-sum"></div>
-        <p class="lb-note" style="margin:-8px 0 24px">Medali yang diraih atlet SNIPER di semua kejuaraan. Medali beregu dihitung satu bila ada atlet SNIPER di dalam tim.</p>
-        <div class="lb-box">
-          <table class="lb-table">
-            <thead><tr><th style="width:44px">No</th><th>Kejuaraan</th><th class="n">Emas</th><th class="n">Perak</th><th class="n">Perunggu</th><th class="n">Total</th></tr></thead>
-            <tbody id="lb-tbody"><tr><td colspan="6">Memuat data medali…</td></tr></tbody>
-          </table>
-        </div>
-        <p class="lb-note" id="lb-note"></p>
-      </div>
-
-      <!-- SEGMEN 2: MASUK PORTAL -->
-      <div class="portal-seg-content" id="seg-portal">
-        <div class="portal-card">
-          <div class="portal-card-hero">
-            <div class="portal-card-hero-icon"><img src="assets/img/logo-bulat.webp" width="160" height="160" alt="SNIPER" style="width:38px;height:38px;object-fit:contain;border-radius:50%"></div>
-            <div class="portal-card-hero-text">
-              <h3>Portal Tanding SNIPER</h3>
-              <p>Manajemen kompetisi &amp; bagan pertandingan resmi</p>
-            </div>
-          </div>
-          <div class="portal-card-body">
-            <div class="portal-features">
-              <div class="portal-feat">
-                <div class="portal-feat-icon" style="background:#FCEBEB;color:var(--red)">📋</div>
-                <div><p class="portal-feat-label">Bagan Pertandingan</p><p class="portal-feat-sub">Lihat jadwal &amp; hasil live</p></div>
-              </div>
-              <div class="portal-feat">
-                <div class="portal-feat-icon" style="background:#EEEDFE;color:#534AB7">👥</div>
-                <div><p class="portal-feat-label">Data Atlet</p><p class="portal-feat-sub">Registrasi &amp; profil peserta</p></div>
-              </div>
-              <div class="portal-feat">
-                <div class="portal-feat-icon" style="background:#EAF3DE;color:#3B6D11">📊</div>
-                <div><p class="portal-feat-label">Statistik</p><p class="portal-feat-sub">Rekap skor &amp; klasemen</p></div>
-              </div>
-            </div>
-            <a href="https://buanawira09-cpu.github.io/PortalTandingSNIPER/" target="_blank" rel="noopener" class="portal-enter-btn">
-              🔗 &nbsp;Masuk ke Portal Kompetisi
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- END KOMPETISI -->
   <!-- END JOIN+KONTAK -->
 
   <footer>
@@ -1663,7 +1592,6 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
       <a href="#join">Bergabung & Kontak</a>
       <a href="#rapor">Rapor Atlet</a>
       <a href="#spect">SPECT</a>
-      <a href="#kompetisi">Portal Kompetisi</a>
     </div>
     <div class="ft-copy">© 2026 SNIPER Petanque Club · Hak Cipta EC002025053327</div>
   </footer>
@@ -1679,8 +1607,19 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
   </a>
 </div>
 
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mob-nav" id="mob-nav" aria-label="Navigasi utama">
+    <div class="mob-nav-inner">
+      <a class="mob-nav-item" href="#home" id="mobnav-home"><span class="mob-icon">🏠</span><span>Beranda</span></a>
+      <a class="mob-nav-item" href="#about" id="mobnav-about"><span class="mob-icon"><img src="assets/img/logo-bulat.webp" width="160" height="160" alt=""></span><span>Tentang</span></a>
+      <a class="mob-nav-item mob-cta" href="#join" id="mobnav-join"><span>Daftar</span></a>
+      <a class="mob-nav-item" href="#prestasi" id="mobnav-prestasi"><span class="mob-icon">🏆</span><span>Prestasi</span></a>
+      <button class="mob-nav-item" onclick="toggleSidebar()"><span class="mob-icon">☰</span><span>Menu</span></button>
+    </div>
+  </nav>
+
 <script>
-const PM={'home':{id:'page-home',label:'Beranda'},'about':{id:'page-about',label:'Tentang Kami'},'prestasi':{id:'page-prestasi',label:'Prestasi'},'fasilitas':{id:'page-fasilitas',label:'Fasilitas'},'shop':{id:'page-shop',label:'SNIPER Shop'},'partner':{id:'page-partner',label:'Kemitraan'},'join':{id:'page-join',label:'Bergabung & Kontak'},'rapor':{id:'page-rapor',label:'Rapor Atlet'},'spect':{id:'page-spect',label:'SPECT Bagan Live'},'kompetisi':{id:'page-kompetisi',label:'Portal Kompetisi'}};
+const PM={'home':{id:'page-home',label:'Beranda'},'about':{id:'page-about',label:'Tentang Kami'},'prestasi':{id:'page-prestasi',label:'Prestasi'},'fasilitas':{id:'page-fasilitas',label:'Fasilitas'},'shop':{id:'page-shop',label:'SNIPER Shop'},'partner':{id:'page-partner',label:'Kemitraan'},'join':{id:'page-join',label:'Bergabung & Kontak'},'rapor':{id:'page-rapor',label:'Rapor Atlet'},'spect':{id:'page-spect',label:'SPECT Bagan Live'}};
 
 // ═══ APLIKASI APPS SCRIPT YANG DITANAM ═══
 // Ganti alamat di sini bila deployment baru. Pakai alamat publik saja, jangan pernah ?mode=ct (Control Table).
@@ -1762,7 +1701,8 @@ document.addEventListener('touchend',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar();});
 
 // Alamat halaman: .../sniper/#join, #prestasi, dan seterusnya
-function route(){showPage(PM[location.hash.slice(1)]?location.hash.slice(1):'home');}
+// Alamat lama #kompetisi kini menjadi bagian dari halaman Prestasi.
+function route(){if(location.hash==='#kompetisi')history.replaceState(null,'','#prestasi');showPage(PM[location.hash.slice(1)]?location.hash.slice(1):'home');}
 addEventListener('hashchange',route);
 route();
 
@@ -1796,29 +1736,19 @@ function renderMedali(d){
   document.getElementById('ctr-medali').dataset.t=sum(l);
   document.getElementById('lb-sum').innerHTML=[['Total medali',sum(l)],['Emas',sum(l,'emas')],['Perak',sum(l,'perak')],['Perunggu',sum(l,'perunggu')]].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
   document.getElementById('lb-tbody').innerHTML=baris(l);
+  const m=document.getElementById('lb-more');m.hidden=l.length<=5;m.textContent=m.dataset.semua=`Lihat semua ${l.length} kejuaraan`;
   document.getElementById('lb-note').textContent=`Diperbarui ${d.diperbarui}. ${l.length} kejuaraan, diurutkan menurut jumlah medali.`;
 }
 fetch(MEDALI_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(renderMedali).catch(()=>{
   document.getElementById('lb-tbody').innerHTML='<tr><td colspan="6">Data medali belum bisa dimuat. Coba muat ulang halaman.</td></tr>';
 });
-function switchPortalSeg(id,btn){
-  document.querySelectorAll('.portal-seg-content').forEach(function(el){el.classList.remove('active');});
-  document.querySelectorAll('.portal-seg-tab').forEach(function(el){el.classList.remove('active');});
-  var el=document.getElementById('seg-'+id);
-  if(el)el.classList.add('active');
-  btn.classList.add('active');
+function toggleMedali(){
+  const buka=!document.getElementById('lb-table').classList.toggle('lb-ringkas');
+  const b=document.getElementById('lb-more');
+  b.setAttribute('aria-expanded',buka);
+  b.textContent=buka?'Tampilkan 5 teratas saja':b.dataset.semua;
 }
 </script>
 
-  <!-- MOBILE BOTTOM NAV -->
-  <nav class="mob-nav" id="mob-nav" aria-label="Navigasi utama">
-    <div class="mob-nav-inner">
-      <a class="mob-nav-item" href="#home" id="mobnav-home"><span class="mob-icon">🏠</span><span>Beranda</span></a>
-      <a class="mob-nav-item" href="#prestasi" id="mobnav-prestasi"><span class="mob-icon">🏆</span><span>Prestasi</span></a>
-      <a class="mob-nav-item mob-cta" href="#join" id="mobnav-join"><span>Daftar</span></a>
-      <a class="mob-nav-item" href="#fasilitas" id="mobnav-fasilitas"><span class="mob-icon">🏟️</span><span>Fasilitas</span></a>
-      <button class="mob-nav-item" onclick="toggleSidebar()"><span class="mob-icon">☰</span><span>Menu</span></button>
-    </div>
-  </nav>
 </body>
 </html>

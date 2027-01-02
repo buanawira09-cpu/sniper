@@ -1,7 +1,7 @@
 /* ABSENSI LATIHAN SNIPER · © Gede Wirabuana Putra dan SNIPER Petanque Club
-   API kosong = mode uji: atlet contoh, data hanya tersimpan di HP ini.
-   Isi dengan URL /exec Apps Script untuk memakai Google Sheets. */
-const API = '';
+   API = URL /exec Apps Script yang terikat ke spreadsheet Absensi SNIPER.
+   Tambahkan ?uji di alamat (atau kosongkan API) untuk mode uji: atlet contoh, data hanya di HP ini. */
+const API = 'https://script.google.com/macros/s/AKfycbwElf8GnY5OPkbOfuYrYU1URJYRqjR7Ip8xG6zQaFSMge9fJVCuoRc1e54vCTJlHiCj0A/exec';
 const UJI = !API || new URLSearchParams(location.search).has('uji');
 
 const CONTOH = {
@@ -308,21 +308,30 @@ $('tDaftar').onclick = () => { tab('Daftar'); matikanKamera(); gambar(); };
 $('iCari').oninput = gambar;
 
 /* ── Kartu QR ── */
+let stiker = false;
 function gambarKartu() {
+  $('tKartu').setAttribute('aria-selected', !stiker); $('tStiker').setAttribute('aria-selected', stiker);
+  $('ketKartu').textContent = stiker ? 'Untuk menutup QR lama di kartu anggota. Cetak di kertas stiker A4 dengan skala 100%, lalu potong. Satu lembar memuat 30 stiker.'
+    : 'Cetak di kertas A4 dengan skala 100%, lalu potong. Satu lembar memuat 10 kartu.';
+  $('bCetak').textContent = stiker ? 'Cetak stiker' : 'Cetak kartu';
+  $('lembar').className = stiker ? 'stk' : '';
   $('lembar').replaceChildren(...S.atlet.filter(a => a.kode).map(a => {
     const k = el('div', null, 'kartu'), at = el('div', null, 'at'), logo = el('img'), kr = el('div', null, 'kr'), qr = el('div', null, 'qr');
     logo.src = '../assets/img/logo-bulat.webp'; logo.alt = ''; at.append(logo, 'SNIPER PETANQUE CLUB');
     kr.append(el('b', a.nama), el('span', 'No. ' + a.no));
     const q = qrcode(0, 'M'); q.addData(a.kode); q.make();
     qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); // hanya kotak-kotak, tanpa teks dari data
+    if (stiker) { k.className = 'stiker'; k.append(qr, el('b', a.no + '. ' + a.nama), el('small', '© Gede Wirabuana Putra dan SNIPER Petanque Club')); return k; }
     k.append(at, kr, qr, el('div', '© Gede Wirabuana Putra dan SNIPER Petanque Club', 'bw')); return k;
   }));
 }
+$('tKartu').onclick = () => { stiker = false; gambarKartu(); };
+$('tStiker').onclick = () => { stiker = true; gambarKartu(); };
 $('bCetak').onclick = () => print();
 $('bKembali').onclick = () => tampil();
 
 $('bMenu').onclick = () => dialog('Menu', '', [
-  ['Kartu QR atlet', () => tampil('vKartu'), 'dua-nd'],
+  ['Cetak kartu dan stiker QR', () => tampil('vKartu'), 'dua-nd'],
   ...(UJI ? [['Hapus data uji', () => { S = KOSONG(); simpan(); tampil(); }, 'dua-nd']] : [['Perbarui daftar atlet', muatAtlet, 'dua-nd']]),
   ['Keluar', () => {
     if (!UJI && belumKirim()) return dialog('Belum bisa keluar', 'Masih ada catatan yang belum terkirim. Sambungkan internet dulu.', [['Kembali', null, 'dua-nd']]);

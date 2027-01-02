@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111111">
+<title>Kartu Saya · SNIPER Petanque Club</title>
+<link rel="icon" href="../../assets/img/favicon.png">
+<style>
+@font-face{font-family:LS;font-weight:700;src:url(league-spartan-700.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fafafa;color:#222;font-size:16px;line-height:1.45}
+main{max-width:440px;margin:0 auto;padding:24px 18px 32px}
+h1{font-family:LS,sans-serif;font-size:30px;line-height:1.1;color:#000;margin-bottom:8px}
+p{color:#444}label{display:block;font-weight:600;margin:16px 0 6px}
+input{width:100%;min-height:50px;border:1px solid #888;border-radius:8px;padding:0 12px;font:inherit;background:#fff}
+button{width:100%;min-height:52px;border:0;border-radius:8px;background:#c01e1e;color:#fff;font:inherit;font-weight:700;margin-top:18px;cursor:pointer}
+button.b2{background:#fff;color:#222;border:1px solid #888;margin-top:10px}button:disabled{background:#8d8d8d}
+:focus-visible{outline:3px solid #73567a;outline-offset:2px}
+.galat{color:#c01e1e;font-weight:600;min-height:24px;margin-top:10px}
+#gb{display:block;width:100%;max-width:300px;margin:16px auto;border:1px solid #ccc;border-radius:14px}
+footer{text-align:center;font-size:13px;color:#555;padding:0 16px 28px}
+</style>
+</head>
+<body>
+<main>
+<section id="vMasuk"><h1>Kartu Saya</h1><p>Ambil kartu absen latihanmu dengan No urut dan PIN yang sama seperti Rapor Online.</p>
+<form id="f"><label for="no">No urut</label><input id="no" inputmode="numeric" maxlength="4" autocomplete="off" required>
+<label for="pin">PIN rapor</label><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" required>
+<p class="galat" id="galat" role="alert"></p><button id="kirim">Buka kartu</button></form>
+<p style="margin-top:18px">Lupa PIN? Tanyakan kepada pelatih.</p></section>
+<section id="vKartu" hidden><h1>Kartu absen kamu</h1><p>Simpan gambarnya, lalu tunjukkan QR kepada pelatih saat tiba di lapangan. Jangan kirim ke teman, karena siapa pun yang memindainya akan tercatat sebagai kamu.</p>
+<img id="gb" alt="Kartu absen"><button id="simpan">Simpan gambar</button><button class="b2" id="keluar">Selesai</button></section>
+</main>
+<footer>© Gede Wirabuana Putra dan SNIPER Petanque Club</footer>
+<script src="../vendor/qrcode.js"></script>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbwElf8GnY5OPkbOfuYrYU1URJYRqjR7Ip8xG6zQaFSMge9fJVCuoRc1e54vCTJlHiCj0A/exec'; // sama dengan absen/app.js
+const $ = id => document.getElementById(id), M = 20; // 20 piksel per mm
+let berkas = null;
+const muat = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+/* Ukuran dan posisi mengikuti sisi depan kartu cetak (54 x 85,6 mm). */
+async function gambar({ no, nama, kode }) {
+  const [logo] = await Promise.all([muat('logo.webp'), document.fonts.load('700 40px LS')]);
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 54 * M; c.height = Math.round(85.6 * M);
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(logo, 12 * M, 6 * M, 30 * M, 30 * M * logo.height / logo.width);
+  const q = qrcode(0, 'M'); q.addData(kode); q.make();
+  const n = q.getModuleCount(), s = Math.floor(26 * M / n), kiri = Math.round((c.width - s * n) / 2);
+  x.fillStyle = '#000';
+  for (let b = 0; b < n; b++) for (let k = 0; k < n; k++) if (q.isDark(b, k)) x.fillRect(kiri + k * s, 35.9 * M + b * s, s, s);
+  const font = (mm) => { x.font = `700 ${mm * M}px LS, sans-serif`; };
+  x.textAlign = 'center'; x.textBaseline = 'middle'; font(3.9);
+  // Bagi nama menjadi dua baris yang seimbang bila tidak muat satu baris
+  let baris = [nama]; const kata = nama.split(' '), lebar = t => x.measureText(t).width;
+  if (lebar(nama) > 46 * M && kata.length > 1) {
+    let a = Infinity;
+    for (let i = 1; i < kata.length; i++) { const p = [kata.slice(0, i).join(' '), kata.slice(i).join(' ')], w = Math.max(...p.map(lebar)); if (w < a) { a = w; baris = p; } }
+  }
+  const besar = Math.max(...baris.map(lebar)); if (besar > 47 * M) font(3.9 * 47 * M / besar);
+  baris.forEach((t, i) => x.fillText(t, c.width / 2, (68.3 + (i - (baris.length - 1) / 2) * 4.4) * M));
+  x.fillStyle = '#e92626'; x.fillRect(0, 74.4 * M, c.width, c.height); x.fillStyle = '#fff';
+  x.textAlign = 'left'; font(2.95); x.fillText('KARTU ABSEN LATIHAN', 4.5 * M, 78.4 * M);
+  x.textAlign = 'right'; font(3.7); x.fillText('No. ' + no.padStart(3, '0'), 49.5 * M, 78.2 * M);
+  x.textAlign = 'center'; font(1.72); x.fillText('© Gede Wirabuana Putra dan SNIPER Petanque Club', c.width / 2, 82 * M);
+  return c;
+}
+$('f').onsubmit = async e => {
+  e.preventDefault(); $('galat').textContent = ''; $('kirim').disabled = true; $('kirim').textContent = 'Memeriksa...';
+  try {
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify({ aksi: 'kartu', no: $('no').value.trim(), pin: $('pin').value.trim() }) }), j = await r.json();
+    if (!j.ok) { $('galat').textContent = j.pesan || 'Kartu gagal dibuka.'; return; }
+    const c = await gambar(j.kartu);
+    berkas = new File([await new Promise(ok => c.toBlob(ok, 'image/png'))], `Kartu Absen SNIPER ${j.kartu.no.padStart(3, '0')}.png`, { type: 'image/png' });
+    $('gb').src = c.toDataURL('image/png'); $('gb').alt = `Kartu absen ${j.kartu.nama}, nomor ${j.kartu.no}`;
+    $('vMasuk').hidden = true; $('vKartu').hidden = false; scrollTo(0, 0);
+  } catch (x) { $('galat').textContent = 'Tidak bisa menghubungi server. Periksa internet, lalu coba lagi.'; }
+  finally { $('pin').value = ''; $('kirim').disabled = false; $('kirim').textContent = 'Buka kartu'; }
+};
+$('simpan').onclick = async () => {
+  // Di iPhone, lembar Bagikan punya pilihan Simpan Gambar; di perangkat lain langsung diunduh.
+  if (/iPhone|iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 && navigator.canShare && navigator.canShare({ files: [berkas] })) {
+    try { await navigator.share({ files: [berkas] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'), u = URL.createObjectURL(berkas); a.href = u; a.download = berkas.name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+};
+$('keluar').onclick = () => { berkas = null; $('gb').removeAttribute('src'); $('no').value = ''; $('vKartu').hidden = true; $('vMasuk').hidden = false; };
+</script>
+</body>
+</html>
